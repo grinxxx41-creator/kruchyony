@@ -62,6 +62,9 @@ h2{font-size:clamp(25px,7vw,32px);line-height:1.1;font-weight:700;margin-bottom:
 .tab{display:grid;grid-template-columns:1fr auto auto;gap:5px 22px;margin:0 0 12px;font-size:15px;font-variant-numeric:tabular-nums}.tab>*{color:var(--ink);font-weight:400;text-align:right;white-space:nowrap}.tab>:nth-child(3n+1){color:var(--mut);text-align:left;white-space:normal}.tab>.h{color:var(--mut);font-size:14px}
 #set,#rec{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:28px}
 #rec .tab{gap:9px 22px;margin-bottom:18px}
+#endB{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:15px}#endB h3{font-size:17px;margin-bottom:10px}#endB h4{font-weight:400;font-size:14px;color:var(--mut);margin-bottom:3px}#endB>div{display:flex;gap:18px}#endB svg{width:112px;flex:none;align-self:flex-start}#endB>div>div{flex:1;min-width:0}#endB ul{list-style:none;padding:0;margin:0 0 10px}#endB li{display:flex;justify-content:space-between;gap:10px;line-height:1.45}#endB b{font-variant-numeric:tabular-nums}#endB>p{margin-top:10px;line-height:1.4}#endB .key{color:var(--mut);font-size:14px;margin-top:6px}#endB .key span{white-space:nowrap}#endB i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ink);margin:0 5px 0 6px}#endB i.o{background:none;border:2px solid var(--ink)}
+@media(min-width:800px){#end.wide{width:min(780px,calc(100% - 32px))}#end.wide.show{display:flex;gap:28px}#endM{flex:1;min-width:0}#end.wide #endB{width:310px;flex:none;border:0;border-left:1px solid var(--line);margin:0;padding:0 0 0 28px}}
+#ladder{flex-wrap:wrap}#ladder button{flex:1 0 24%;border-bottom:1px solid var(--line);margin-bottom:-1px}
 #hud{display:none}#hud.show{display:block}
 #score{position:fixed;left:calc(24px + var(--sl));top:calc(20px + var(--st));z-index:2;background:rgba(9,13,20,.86);border-radius:6px;overflow:hidden;font-variant-numeric:tabular-nums}
 #score div{display:grid;grid-template-columns:14px 142px 34px 50px;align-items:center;height:38px;padding-left:12px}
@@ -90,6 +93,7 @@ h2{font-size:clamp(25px,7vw,32px);line-height:1.1;font-weight:700;margin-bottom:
 #touch{display:none}.touch.playing #touch{display:flex;flex-direction:column;gap:12px;position:fixed;left:calc(16px + var(--sl));bottom:calc(16px + var(--sb));z-index:3}
 #touch button{width:84px;height:68px;border-radius:14px;background:rgba(9,13,20,.74);border:1px solid #46546a;font-size:15px;font-weight:600;touch-action:none}#touch button.on{background:var(--ball);color:#190b02;border-color:var(--ball)}
 .touch #pz{padding:11px 18px}.touch #hint{left:calc(50% + 50px);bottom:calc(16px + var(--sb));max-width:calc(100% - 240px)}.touch #stat{left:auto;right:calc(20px + var(--sr));bottom:calc(16px + var(--sb));text-align:right}
+@media(min-width:621px){.lefty.touch.playing #touch{left:auto;right:calc(16px + var(--sr))}.lefty.touch #stat{right:auto;left:calc(20px + var(--sl));text-align:left}.lefty.touch #hint{left:calc(50% - 50px)}}
 #fail{position:fixed;inset:0;display:none;place-items:center;padding:30px;text-align:center;background:#0b111b;z-index:9;font-size:20px}
 @media(max-width:620px){#menu{padding:calc(20px + var(--st)) 20px calc(20px + var(--sb))}#msg{top:calc(212px + var(--st))}#msgB{font-size:18px;padding:0 16px}.train~#msg{top:calc(230px + var(--st))}#tech li:not(.cur){display:none}#tech:not(:has(.cur)){display:none!important}#score{left:12px;top:calc(12px + var(--st))}#pz{right:12px;top:calc(12px + var(--st))}#lag{right:12px;top:calc(64px + var(--st))}#ball{left:12px;top:calc(96px + var(--st))}.duo #score,.duo #ball{left:50%}.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 0 32%;border-bottom:1px solid var(--line);margin-bottom:-1px}
 .touch.playing #touch{flex-direction:row;left:12px;right:12px}#touch button{flex:1;width:auto;height:72px;font-size:16px}#hint,.touch #hint{left:50%;bottom:calc(102px + var(--sb));width:calc(100% - 24px);max-width:460px}.touch #stat{right:16px;bottom:calc(100px + var(--sb))}}
@@ -122,6 +126,7 @@ h2{font-size:clamp(25px,7vw,32px);line-height:1.1;font-weight:700;margin-bottom:
   <div class="row"><span>Режим</span><div class="seg four wrap" data-o="play"><button value="0">С роботом</button><button value="4">Турнир</button><button value="1">Тренировка</button><button value="2">Вдвоём</button><button value="3">По сети</button></div></div>
   <div class="row" id="rLevel"><span>Соперник</span><div class="seg" data-o="level"><button value="0">Лёгкий</button><button value="1">Средний</button><button value="2">Сложный</button></div></div>
   <div class="row" id="rTour"><span>Соперник турнира</span><div class="seg four wrap" id="ladder"></div></div>
+  <div class="row" id="rDrill"><span>Упражнение</span><div class="seg four" data-o="drill"><button value="0">Приёмы</button><button value="1">Третий мяч</button><button value="2">Короткие</button><button value="3">В локоть</button></div></div>
   <div class="row" id="rNeed"><span>Матч</span><div class="seg" data-o="need"><button value="2">До 2 побед</button><button value="3">До 3 побед</button></div></div>
   <div class="row"><span>Помощь в прицеливании</span><div class="seg" data-o="assist"><button value="1">Обычная</button><button value="0">Слабая</button></div></div>
   <div class="row"><span id="rkL">Ракетка</span><div class="seg four" data-o="racket"><button value="0">Универсал</button><button value="1">Вертушка</button><button value="2">Молния</button><button value="3">Щит</button></div><p id="rkT"></p></div>
@@ -134,7 +139,7 @@ h2{font-size:clamp(25px,7vw,32px);line-height:1.1;font-weight:700;margin-bottom:
     <dt>Левая кнопка</dt><dd>держать: смэш по высокому мячу</dd>
     <dt>Правая кнопка</dt><dd>держать: свеча снизу, высоко за спину</dd>
     <dt>Пробел</dt><dd>держать: укороченный у самой сетки</dd>
-    <dt>Подача</dt><dd>щёлкнуть, затем взмахнуть</dd>
+    <dt>Подача</dt><dd>щёлкнуть, затем взмахнуть: мягко — короткая, резко — длинная</dd>
   </dl>
   <dl id="keysT" hidden>
     <dt>Палец</dt><dd>ведёт ракетку, она чуть выше касания</dd>
@@ -142,23 +147,25 @@ h2{font-size:clamp(25px,7vw,32px);line-height:1.1;font-weight:700;margin-bottom:
     <dt>Мах вниз</dt><dd>подрезка</dd>
     <dt>Мах вбок</dt><dd>боковой, задаёт направление</dd>
     <dt>Кнопки</dt><dd>держать другим пальцем: смэш, свеча, укороченный</dd>
-    <dt>Подача</dt><dd>коснуться, затем махнуть вверх</dd>
+    <dt>Подача</dt><dd>коснуться, затем махнуть вверх: мягко — короткая, резко — длинная</dd>
   </dl>
   <dl id="keys2" hidden>
     <dt>Игрок 1</dt><dd>мышь, как в обычной игре: взмах, левая и правая кнопки, пробел</dd>
     <dt>Игрок 2</dt><dd>клавиатура, ракетка сама находит высоту</dd>
     <dt>A и D</dt><dd>влево и вправо, они же направляют удар</dd>
-    <dt>W</dt><dd>держать: топспин; на подаче подбросить и ударить</dd>
+    <dt>W</dt><dd>держать: топспин, дольше держите — сильнее; на подаче подбросить и ударить</dd>
     <dt>S</dt><dd>держать: подрезка</dd>
     <dt>E, Q, F</dt><dd>держать: смэш, свеча снизу, укороченный</dd>
   </dl>
 </section>
 <section id="pause" class="panel"><h2 id="pauseT">Пауза</h2><button id="res" class="big">Продолжить</button><button id="again" class="lite">Начать заново</button><button id="toSet2" class="lite">Настройки</button><button id="out" class="lite">Выйти в меню</button></section>
 <div id="rp"><div id="rpH"><b id="rpM"></b><span id="rpN"></span></div><div id="rpB"><p id="rpT"></p><span id="rpX"></span></div></div>
-<section id="end" class="panel"><h2 id="endT"></h2><div id="endS"></div><p id="endL"></p><div id="endX" class="tab"></div><p id="endI"></p><button id="endGo" class="big"></button><button id="endRp" class="lite">Лучший розыгрыш</button><button id="endOut" class="lite">Выйти в меню</button></section>
+<section id="end" class="panel"><div id="endM"><h2 id="endT"></h2><div id="endS"></div><p id="endL"></p><div id="endX" class="tab"></div><p id="endI"></p><button id="endGo" class="big"></button><button id="endRp" class="lite">Лучший розыгрыш</button><button id="endOut" class="lite">Выйти в меню</button></div><div id="endB"></div></section>
 <section id="set" class="panel"><h2>Настройки</h2>
   <div class="row"><span>Звук</span><div class="seg" data-o="sound"><button value="0">Выключен</button><button value="2">Тихо</button><button value="1">Громко</button></div></div>
   <div class="row"><span>Чёткость картинки</span><div class="seg" data-o="gfx"><button value="0">Авто</button><button value="1">Высокая</button><button value="2">Быстрая</button></div></div>
+  <div class="row"><span id="haL">Рука</span><div class="seg" data-o="hand"><button value="1">Правая</button><button value="-1">Левая</button></div></div>
+  <div class="row" id="rHand2"><span>Рука игрока 2</span><div class="seg" data-o="hand2"><button value="1">Правая</button><button value="-1">Левая</button></div></div>
   <div class="row"><span>Повторы</span><div class="seg" data-o="replay"><button value="1">Включены</button><button value="0">Выключены</button></div></div>
   <button id="full" class="lite">Во весь экран</button><button id="inst" class="lite" hidden></button>
   <p id="instT" style="color:var(--mut);font-size:15px;margin:10px 0 14px" hidden>В Safari нажмите «Поделиться» (квадрат со стрелкой, иногда внутри «•••») и выберите «На экран „Домой“». Первый запуск с иконки нужен с интернетом, потом можно без него.</p><button id="setOk" class="big">Готово</button></section>
@@ -379,13 +386,13 @@ function predict(b0, s, already) {
   return out;
 }
 /* Удобная точка встречи с мячом */
-function chooseContact(path, s, from, speed, maxZ, h = 0.25) {
+function chooseContact(path, s, from, speed, maxZ, h = 0.25, early = 0) { // early — тяга играть сразу после отскока
   let best = null, bc = 1e9;
   for (const p of path) {
     const z = p.z * s;
     if (z < 0.2 || z > maxZ || p.y < 0.55) continue;
     if (z < HL + 0.06 && p.y < T + 0.05) continue;
-    let c = 1.3 * Math.abs(p.y - (T + h)) + 0.55 * Math.max(0, 1.5 - z) + 0.35 * Math.max(0, z - 1.9) + (p.y < T + 0.06 ? 0.4 : 0);
+    let c = 1.3 * Math.abs(p.y - (T + h)) + 0.55 * Math.max(0, 1.5 - z) + 0.35 * Math.max(0, z - 1.9) + (p.y < T + 0.06 ? 0.4 : 0) + early * p.t;
     if (from) {
       const d = Math.hypot(p.x - from.x, p.y - from.y, p.z - from.z);
       const late = d / speed - p.t; if (late > 0) c += 4 * late;
@@ -483,65 +490,107 @@ function swingAt(t, m) {
 /* Запись о касании: где была середина ракетки, куда смотрела и с какой скоростью двигалась */
 const touchAt = (t, b, n, W) => ({ t, p: [b.x - n[0] * FACE, b.y - n[1] * FACE, b.z - n[2] * FACE], n, W });
 
-/* ---------- Соперник ---------- */
+/* ---------- Соперник ----------
+   speed, react, reach — ноги и реакция; spin — ошибка в чтении вращения; ang — дрожь ракетки; attack и power — как часто и как сильно бьёт;
+   corner — насколько широко целится; aim — как часто бьёт туда, где соперника нет; touch — игра у самой сетки; block — блоки быстрых мячей;
+   short — короткие подачи; third — атака после своей подачи; mem — память на повторы; fool — как часто путает вращение подачи;
+   hand — рука (-1 левша); fh — насколько любит бить справа, bh — сила удара слева; elbow — насколько неудобен мяч в корпус;
+   chop — тяга к подрезке, side — боковое вращение, rush — любовь к силовым, early — играет сразу после отскока, rk — своя накладка */
+const PLAIN = { aim: 0.3, touch: 0.25, block: 0.2, short: 0.3, third: 0.3, mem: 0, fool: 0.15, hand: 1, fh: 0.12, bh: 0.88, elbow: 0.8, side: 1, up: 1, early: 0, rip: 0.25, rk: RACKETS[0] };
 const LEVELS = [
-  { name: 'Лёгкий', speed: 2.9, react: 0.23, spin: 0.38, ang: 0.031, reach: 0.10, attack: 0.12, power: 0.62, corner: 0.35, serve: 0.6 },
-  { name: 'Средний', speed: 3.8, react: 0.17, spin: 0.19, ang: 0.011, reach: 0.12, attack: 0.5, power: 1.3, corner: 0.5, serve: 0.85 },
-  { name: 'Сложный', speed: 5.4, react: 0.12, spin: 0.12, ang: 0.008, reach: 0.13, attack: 0.85, power: 1.75, corner: 0.62, serve: 1.1 }
+  { name: 'Лёгкий', speed: 2.9, react: 0.23, spin: 0.42, ang: 0.046, reach: 0.10, attack: 0.12, power: 0.62, corner: 0.35, serve: 0.6, aim: 0, touch: 0.1, block: 0.1, third: 0, fool: 0.35, rip: 0 },
+  { name: 'Средний', speed: 3.8, react: 0.17, spin: 0.19, ang: 0.012, reach: 0.12, attack: 0.5, power: 1.3, corner: 0.5, serve: 0.85, aim: 0.25, mem: 0.3, rip: 0.15 },
+  { name: 'Сложный', speed: 4.6, react: 0.12, spin: 0.12, ang: 0.0095, reach: 0.13, attack: 0.85, power: 1.75, corner: 0.62, serve: 1.1, aim: 0.7, touch: 0.4, block: 0.22, third: 0.5, mem: 0.8, fool: 0.05, rip: 0.55 }
 ];
-/* Соперники турнира. chop — тяга к подрезке, side — боковое вращение, rush — любовь к силовым */
+/* Тренер играет ровно и без хитростей */
+const COACH = { name: 'Тренер', speed: 4.4, react: 0.15, spin: 0.1, ang: 0.011, reach: 0.13, attack: 0, power: 0.8, corner: 0.35, serve: 0.6, aim: 0, touch: 0, block: 0, short: 0, third: 0, fool: 0, rip: 0, elbow: 0 };
+/* Соперники турнира */
 const TOUR = [
-  { name: 'Тостер', about: 'Новая прошивка, старые ошибки. Просто перекидывает мяч.', accent: [.95, .62, .05], shell: [.62, .58, .50], speed: 3.2, react: 0.2, spin: 0.34, ang: 0.027, reach: 0.10, attack: 0.15, power: 0.7, corner: 0.35, serve: 0.6 },
-  { name: 'Стенка', about: 'Подрезает и блокирует, сам почти не бьёт. Терпение и топспин.', accent: [.10, .70, .30], shell: [.13, .15, .16], speed: 4.2, react: 0.15, spin: 0.12, ang: 0.007, reach: 0.13, attack: 0.15, power: 0.9, corner: 0.42, serve: 0.75, chop: 0.75 },
-  { name: 'Юла', about: 'Закручивает всё подряд, особенно вбок. Следите за отскоком.', accent: [.62, .12, .90], shell: [.56, .52, .64], speed: 4.1, react: 0.16, spin: 0.16, ang: 0.009, reach: 0.12, attack: 0.55, power: 1.25, corner: 0.55, serve: 1.05, side: 3.2 },
-  { name: 'Молот', about: 'Бьёт изо всех сил по любому мячу. Не поднимайте высоко.', accent: [.95, .06, .04], shell: [.040, .042, .050], speed: 4.2, react: 0.15, spin: 0.2, ang: 0.014, reach: 0.12, attack: 0.9, power: 1.75, corner: 0.42, serve: 0.95, rush: 1 },
-  { name: 'Профессор', about: 'Действующий чемпион. Читает вращение и бьёт по углам.', accent: [.85, .88, .95], shell: [.70, .71, .74], speed: 5.0, react: 0.13, spin: 0.12, ang: 0.0085, reach: 0.13, attack: 0.75, power: 1.55, corner: 0.6, serve: 1.0, side: 1.8 }
+  { name: 'Тостер', about: 'Новая прошивка, старые ошибки. Просто перекидывает мяч.', accent: [.95, .62, .05], shell: [.62, .58, .50], speed: 2.9, react: 0.2, spin: 0.38, ang: 0.041, reach: 0.10, attack: 0.15, power: 0.7, corner: 0.35, serve: 0.6, aim: 0, touch: 0.1, block: 0.1, third: 0, fool: 0.3, rip: 0 },
+  { name: 'Стенка', about: 'Подрезает и блокирует, сам почти не бьёт. Терпение и топспин.', accent: [.10, .70, .30], shell: [.13, .15, .16], speed: 4.2, react: 0.15, spin: 0.28, ang: 0.024, reach: 0.13, attack: 0.12, power: 0.9, corner: 0.42, serve: 0.75, chop: 0.72, block: 0.3, aim: 0.15, rip: 0.3 },
+  { name: 'Кактус', about: 'Короткие шипы: бьёт плоско и сразу после отскока. Ваше вращение ему почти не мешает.', accent: [.05, .70, .72], shell: [.60, .66, .60], speed: 4.2, react: 0.15, spin: 0.115, ang: 0.0105, reach: 0.12, attack: 0.55, power: 1.25, corner: 0.5, serve: 0.9, early: 2.5, rk: { e: 0.94, k: 0.34, up: 1, go: 1, ctl: 0.7, hue: [.02, .30, .24] }, rip: 0.2 },
+  { name: 'Юла', about: 'Закручивает всё подряд, особенно вбок. Следите за отскоком.', accent: [.62, .12, .90], shell: [.56, .52, .64], speed: 4.0, react: 0.16, spin: 0.215, ang: 0.014, reach: 0.12, attack: 0.55, power: 1.15, corner: 0.55, serve: 0.95, side: 3.2, up: 1.35, mem: 0.3, rip: 0.25, rk: RACKETS[1] },
+  { name: 'Левша', about: 'Играет левой, и всё наоборот: сильный угол и подачи уходят в непривычную сторону.', accent: [.70, .86, .04], shell: [.10, .15, .30], speed: 4.2, react: 0.15, spin: 0.19, ang: 0.0175, reach: 0.12, attack: 0.65, power: 1.32, corner: 0.62, serve: 1.0, side: 2, hand: -1, aim: 0.5, mem: 0.4, fool: 0.1, rip: 0.35 },
+  { name: 'Молот', about: 'Бьёт изо всех сил по любому мячу. Не поднимайте высоко.', accent: [.95, .06, .04], shell: [.040, .042, .050], speed: 3.6, react: 0.15, spin: 0.16, ang: 0.0143, reach: 0.12, attack: 0.9, power: 1.52, corner: 0.42, serve: 0.95, rush: 1, touch: 0.05, rip: 0.75, rk: RACKETS[2] },
+  { name: 'Перо', about: 'Держит ракетку пером. Кладёт мяч у самой сетки и ждёт, чтобы ударить справа.', accent: [.95, .28, .55], shell: [.30, .26, .30], speed: 4.4, react: 0.13, spin: 0.13, ang: 0.0135, reach: 0.12, attack: 0.7, power: 1.6, corner: 0.58, serve: 1.0, touch: 0.75, short: 0.6, third: 0.7, fh: 0.4, bh: 0.7, elbow: 0.15, pen: 1, aim: 0.6, mem: 0.6, fool: 0.06, rip: 0.45 },
+  { name: 'Профессор', about: 'Действующий чемпион. Читает вращение и бьёт по углам.', accent: [.85, .88, .95], shell: [.70, .71, .74], speed: 4.5, react: 0.13, spin: 0.10, ang: 0.0118, reach: 0.13, attack: 0.75, power: 1.65, corner: 0.62, serve: 1.0, side: 1.8, aim: 0.8, touch: 0.45, block: 0.22, third: 0.5, mem: 1, fool: 0.03, rip: 0.6 }
 ];
 class Bot {
   constructor(s, level) {
-    this.s = s; this.P = typeof level === 'object' ? level : LEVELS[level];
-    this.x = 0; this.y = 0.98; this.z = s * 1.75; this.vx = this.vy = this.vz = 0;
-    this.th = 0; this.ph = 0; this.bx = 0; this.bz = s * 2.2; this.reset();
+    this.s = s; this.P = this.base = Object.assign({}, PLAIN, typeof level === 'object' ? level : LEVELS[level]); this.r = s * this.P.hand; // r — в какую сторону у него игровая рука
+    this.x = 0; this.y = 0.98; this.z = s * 1.75; this.vx = this.vy = this.vz = 0; this.seen = []; this.fails = []; this.mood = ''; // side: 1 — бьёт справа, -1 — слева
+    this.th = 0; this.ph = 0; this.bx = -this.r * 0.2; this.bz = s * 2.2; this.ux = this.uz = 0; this.reset();
   }
-  reset() { this.c = null; this.W = null; this.hit = null; this.n0 = null; this.timer = -1; this.missed = false; this.err = 0; this.hx = 0; this.hz = this.s * 1.75; }
+  reset() { this.c = null; this.W = null; this.hit = null; this.n0 = null; this.timer = -1; this.missed = false; this.err = 0; this.hx = 0; this.hz = this.s * 1.75; this.known = false; this.jam = 9; this.side = 1; }
   /* соперник ударил — «читаем» вращение с ошибкой */
   see(first) {
-    this.missed = false; this.bounced = !first; this.timer = first ? this.P.react * rnd(0.85, 1.2) : this.P.react * 0.45;
-    if (first) { this.c = null; this.err = gauss() * this.P.spin; } else this.err *= 0.75;
+    const P = this.P, m = this.m; this.missed = false; this.bounced = !first; this.timer = first ? P.react * rnd(0.85, 1.2) : P.react * 0.45;
+    if (!first) { this.err *= 0.75; return; }
+    this.c = null; this.err = gauss() * P.spin; this.known = false; this.jam = this.elbow; if (!m) return;
+    if (m.isServe && Math.random() < P.fool) this.err = -rnd(1.2, 1.9); // поверил обманному движению: принял подрезку за накат или наоборот
+    if (!m.isServe && this.recall(m.ball)) { this.known = true; this.timer *= 0.5; this.err *= 0.3; }
   }
+  get hue() { return this.P.rk.hue; }
+  get hand() { return this.P.hand; }
+  get elbow() { return this.bx + this.r * 0.05; } // мяч сюда неудобно бить и справа, и слева
+  /* Память: три одинаковых удара подряд, и четвёртого такого же робот уже ждёт */
+  recall(b) {
+    const L = landing(copyBall(b), -this.s), w = b.wx * this.s, k = (L.x > 0.2 ? 1 : L.x < -0.2 ? -1 : 0) + (w > 120 ? 10 : w < -120 ? -10 : 0), q = this.seen, same = q.length > 2 && q.every(v => v === k);
+    q.push(k); if (q.length > 3) q.shift(); return same && Math.random() < this.P.mem;
+  }
+  /* Трижды подряд били в одну сторону — туда и сдвигается заранее */
+  get habit() { const q = this.seen.map(v => v - Math.round(v / 10) * 10); return q.length > 2 && q[0] === q[1] && q[1] === q[2] ? q[0] * this.P.mem : 0; }
   perceived(b) { const c = copyBall(b), k = 1 + this.err; c.wx *= k; c.wy *= k; c.wz *= k; return c; }
   plan(b, time) {
-    const path = predict(this.perceived(b), this.s, this.bounced), hiBall = path.some(q => q.y > T + 0.75);
-    if (!this.bounced) this.wantHigh = Math.random() < this.P.attack + 0.2;
-    const p = chooseContact(path, this.s, this, this.P.speed, 3.6, hiBall && this.wantHigh ? 0.62 : 0.25);
+    const P = this.P, s = this.s, path = predict(this.bounced || this.m && this.m.isServe ? b : this.perceived(b), s, this.bounced); // путь подачи и мяча после отскока виден: ошибка в чтении вращения портит только наклон ракетки
+    this.top = path.reduce((m, q) => Math.max(m, q.y), 0) - T; const hiBall = this.top > 0.75;
+    if (!this.bounced) this.wantHigh = Math.random() < P.attack + 0.2;
+    const p = chooseContact(path, s, this, P.speed, 3.6, this.wantHigh && path.some(q => q.y > T + 0.4 && q.z * s > 0.2 && q.z * s < 2) ? (hiBall ? 0.62 : 0.42) : 0.25, P.early);
     if (!p) { this.c = null; return; }
     this.c = { t: time + p.t, x: p.x, y: p.y, z: p.z };
     if (!this.W || !this.kept) {
-      this.kept = true; this.n0 = null; this.choose(p);
-      this.tg = [clamp((Math.random() < 0.5 ? -1 : 1) * this.P.corner * rnd(0.2, 1.05), -0.62, 0.62), -this.s * (this.kind === 'drop' ? 0.6 : this.kind === 'push' ? rnd(0.5, 1) : rnd(0.8, 1.12))];
+      const far = o => Math.abs(p.x - this.r * o - this.bx); this.side = far(-0.2) + P.fh < far(0.36) ? -1 : 1; // справа или слева: куда телу ближе
+      this.kept = true; this.n0 = null; this.choose(p); this.target((Math.random() < 0.5 ? -1 : 1) * P.corner * (this.rip ? rnd(0.8, 1.1) : rnd(0.2, 1.05)));
     }
-    if (this.bounced) { const r = this.solve(p); this.n0 = normalOf(r.th, r.ph, this.s); } // заранее разворачивает ракетку под удар
+    if (this.bounced) { // заранее разворачивает ракетку под удар. Видит, что задуманное не выйдет, — играет проще
+      this.look(p); let r = this.solve(p); if (!r.ok) { this.choose(p); this.target(this.tg[0]); r = this.solve(p); } if (!r.ok) { this.safe(p); r = this.solve(p); }
+      this.n0 = normalOf(r.th, r.ph, s);
+    }
   }
-  solve(b) { return solveShot(b, this.W, this.tg[0], this.tg[1], this.s, this.scaleMin, 1.7, this.apex); }
+  solve(b) { return solveShot(b, this.W, this.tg[0], this.tg[1], this.s, this.scaleMin, 1.7, this.apex, this.P.rk); }
+  target(x) { const k = this.kind; this.tg = [clamp(x, -0.64, 0.64), -this.s * (k === 'drop' ? rnd(0.3, 0.42) : k === 'push' ? rnd(0.65, 1.05) : rnd(0.8, 1.12))]; }
+  foe() { const m = this.m, i = idx(-this.s), h = m && m.hum[i], q = m && m.bots[i]; return h ? { x: h.s * h.x, v: h.s * h.mx, e: null } : q && !q.remote ? { x: q.x, v: q.vx, e: q.elbow } : null; }
+  /* Куда бить: туда, где соперника нет, а робота — ещё и в локоть, где неудобно и справа, и слева */
+  look(p) {
+    const P = this.P, f = this.foe(); if (!f || Math.random() >= P.aim + (this.rip ? 0.3 : 0)) return;
+    if (f.e !== null && Math.random() < 0.3) return this.target(p.x + (f.e - p.x) * 0.8);
+    this.target((f.x + clamp(f.v, -2, 2) * 0.12 > 0 ? -1 : 1) * Math.min(0.64, P.corner * rnd(0.9, 1.15)));
+  }
+  safe(p) { const s = this.s; this.scaleMin = 0.45; this.apex = 0; this.rip = 0; this.W = [0, 1, -s * 1.7]; this.kind = Math.hypot(p.vx, p.vy, p.vz) > 5.5 ? 'block' : 'drive'; this.target(this.tg[0] * 0.7); }
   choose(p) {
-    const P = this.P, s = this.s, inc = Math.hypot(p.vx, p.vy, p.vz), pw = P.power, h = p.y - T;
-    this.scaleMin = 0.45; this.apex = 0;
-    if ((p.z * s > 2.25 || inc > 13) && Math.random() < 0.4) { this.W = [0, 4.2, -s * 2.3]; this.kind = 'lob'; this.apex = 2.4; return; }
-    if (h < 0.24 && inc < 6 && p.z * s < 1.6 && Math.random() < P.attack * 0.16) { this.W = [0, -0.9, -s * 2]; this.scaleMin = 0.2; this.kind = 'drop'; return; }
-    if (h > (P.rush ? 0.24 : 0.33) && p.z * s < 2 && Math.random() < P.attack + 0.25) { this.W = [0, -0.4 * pw, -s * rnd(4.6, 6.4) * pw]; this.kind = 'smash'; }
-    else if (P.chop && inc < 10 && Math.random() < P.chop) { this.W = [rnd(-0.8, 0.8), -rnd(1.1, 2) * pw, -s * rnd(2, 3.2)]; this.kind = 'push'; }
-    else if (inc > 8) { this.W = [0, rnd(0.3, 1.1) * pw, -s * rnd(0.2, 1.4) * pw]; this.kind = 'block'; }
-    else if (Math.random() < P.attack && h > 0.08) { this.W = [rnd(-1, 1) * (P.side || 1), rnd(2.8, 4.6) * pw, -s * rnd(2.6, 4.4) * pw]; this.kind = 'loop'; }
-    else if (h < 0.2 && Math.random() < 0.5) { this.W = [rnd(-0.8, 0.8), -rnd(0.7, 1.4) * Math.min(pw, 1.3), -s * rnd(1.8, 2.7)]; this.kind = 'push'; }
+    const P = this.P, s = this.s, m = this.m, inc = Math.hypot(p.vx, p.vy, p.vz), h = p.y - T, z = p.z * s, w = p.wx * s, n = m ? m.hits + 1 : 9; // w > 0 — ко мне летит топспин, w < 0 — подрезка; n — который это удар в розыгрыше
+    const ease = sstep(0.14, 0.34, this.top) * (1 - sstep(5, 8, inc)); // насколько мяч удобен для удара: высокий и медленный
+    const back = this.side < 0, weak = n === 3 && (h > 0.17 || inc < 4.6), go = P.attack * (back ? 0.85 : 1) + (this.known ? 0.25 : 0) + (weak ? P.third : 0) + Math.max(0, n - 6) * 0.03, pw = P.power * (back ? P.bh : 1) * (weak ? 1.05 : 1); // чем длиннее розыгрыш, тем смелее
+    this.scaleMin = 0.45; this.apex = 0; this.rip = 0;
+    if ((z > 2.25 || inc > 13) && Math.random() < 0.4) { this.W = [0, 4.2, -s * 2.3]; this.kind = 'lob'; this.apex = 2.4; return; }
+    if (h < 0.27 && inc < 5.4 && z < 1.7 && w < 160 && Math.random() < P.touch * (n === 2 ? 1.5 : 1)) { this.W = w < -120 ? [0, 0.5, -s * rnd(1.2, 2)] : [0, rnd(-0.3, 0.1), -s * rnd(1.6, 2.3)]; this.scaleMin = 0.2; this.kind = 'drop'; return; }
+    if (h > (P.rush ? 0.26 : 0.37) && z < 2 && !(back && h < 0.5) && Math.random() < go + 0.1) { this.W = [0, -0.4 * pw, -s * rnd(4.6, 6.4) * pw]; this.kind = 'smash'; }
+    else if (P.chop && inc < 10 && Math.random() < P.chop * (w < -100 ? 0.55 : 1)) this.cut(w, 1);
+    else if (inc > 5.6 && w > 80 && z < 2.05 && Math.random() < P.block * (back ? 1.3 : 0.8)) { this.W = [0, rnd(0.3, 1.1) * pw, -s * rnd(0.2, 1.4) * pw]; this.kind = 'block'; }
+    else if (h > 0.12 && z < 2.1 && Math.random() < P.rip * ease * (weak ? 1.5 : 1) * (back ? 0.75 : 1)) { this.W = [rnd(-0.6, 0.6), rnd(3.2, 4.4) * pw, -s * rnd(4.6, 6.4) * pw]; this.kind = 'loop'; this.rip = 1; }
+    else if (Math.random() < (P.chop && w < -100 ? Math.max(go, 0.6) : go) && h > 0.08) { this.W = [rnd(-1, 1) * P.side, rnd(2.8, 4.6) * pw * P.up, -s * rnd(2.6, 4.4) * pw]; this.kind = 'loop'; }
+    else if (h < 0.24 && w < 120 && Math.random() < 0.5) this.cut(w, 0.7);
     else { this.W = [rnd(-0.4, 0.4), rnd(1.2, 2.2) * pw, -s * rnd(1.5, 2.5) * pw]; this.kind = 'drive'; }
   }
+  /* Подрезка. Против топспина режет круто вниз, а чужую подрезку приходится толкать вперёд, иначе мяч сядет в сетку */
+  cut(w, k) { this.W = [rnd(-0.8, 0.8), -k * (w > 140 ? rnd(2.4, 4.4) : w > -140 ? rnd(0.8, 1.3) : rnd(0.2, 0.8)), -this.s * (w > 140 ? rnd(2.4, 3.6) : w > -140 ? rnd(3.2, 4.2) : rnd(4, 4.7))]; this.kind = 'push'; }
   /* Где сейчас ракетка: к мячу сходится точно, после касания идёт проводка */
   pose(time) {
     const H = this.hit, t = H ? time - H.t : 9, s = this.s, me = [this.x, this.y, this.z], rest = normalOf(0.05, 0, s); let p = me, n = rest, W = null, g = 0;
     if (t < 0.5) { const e = sstep(0.06, 0.45, t); W = H.W; g = swingAt(t, Math.hypot(...W)); p = mix3(H.p, me, e); n = mix3(H.n, rest, e); }
     else if (this.c && this.W) {
-      const c = this.c, q = Math.min(0, time - c.t), a = this.n0 || normalOf(this.W[1] < 0 ? 0.3 : -0.1, 0, s); W = this.W; g = swingAt(q, Math.hypot(...W));
-      p = mix3(me, [c.x - a[0] * FACE, c.y - a[1] * FACE, c.z - a[2] * FACE], sstep(-0.16, 0, q)); n = mix3(rest, a, sstep(-0.34, -0.06, q));
+      const c = this.c, q = Math.min(0, time - (c.at || c.t)), a = this.n0 || normalOf(this.W[1] < 0 ? 0.3 : -0.1, 0, s); W = this.W; g = swingAt(q, Math.hypot(...W));
+      const e = c.p || [c.x, c.y, c.z]; p = mix3(me, [e[0] - a[0] * FACE, e[1] - a[1] * FACE, e[2] - a[2] * FACE], sstep(-0.16, 0, q)); n = mix3(rest, a, sstep(-0.34, -0.06, q));
     }
     const l = Math.hypot(...n); return { p: W ? [p[0] + W[0] * g, p[1] + W[1] * g, p[2] + W[2] * g] : p, n: [n[0] / l, n[1] / l, n[2] / l] };
   }
@@ -555,7 +604,10 @@ class Bot {
   update(dt, time, b, active) {
     if (this.timer >= 0) { this.timer -= dt; if (this.timer < 0 && active) this.plan(b, time); }
     let tx = this.hx, ty = 0.98, tz = this.hz, sp = this.P.speed * 0.7;
-    if (this.c) { tx = this.c.x; ty = this.c.y; tz = this.c.z; sp = this.P.speed; }
+    if (this.c) {
+      const c = this.c, w = Math.abs(b.vz) < 1 && time < c.t ? c.t - time : (c.z - b.z) / b.vz, q = Math.max(0, w); tx = c.x; ty = c.y; tz = c.z; sp = this.P.speed;
+      if (this.bounced && !this.missed && w < 0.15 && w > -0.05) { c.at = time + q; c.p = [b.x + b.vx * q, b.y + b.vy * q - 4.9 * q * q, b.z + b.vz * q]; } // в последний миг ракетка идёт за самим мячом: он мог прийти не туда, куда казалось
+    }
     // ограниченные скорость и ускорение
     const dx = tx - this.x, dy = ty - this.y, dz = tz - this.z, d = Math.hypot(dx, dy, dz) || 1e-6;
     const want = Math.min(sp, d * 14), a = 32 * dt;
@@ -563,44 +615,57 @@ class Bot {
     const e = Math.hypot(ex, ey, ez); if (e > a) { ex *= a / e; ey *= a / e; ez *= a / e; }
     this.vx += ex; this.vy += ey; this.vz += ez;
     this.x += this.vx * dt; this.y += this.vy * dt; this.z += this.vz * dt;
-    const k = Math.min(1, dt * 7), s = this.s; this.bx += (this.x - s * 0.36 - this.bx) * k; this.bz += (s * Math.max(1.66, this.z * s + 0.42) - this.bz) * k; // корпус идёт за рукой
+    // корпус бежит к мячу вместе с рукой и встаёт сбоку от него: справа, слева, а между ударами прямо за ракеткой
+    const s = this.s, q = this.c || this, o = !this.c && !(this.hit && time - this.hit.t < 0.4) ? 0.2 : this.side > 0 ? 0.36 : -0.2, X = q.x - this.r * o - this.bx, Z = s * Math.max(this.c && q.z * s < 1.1 ? 1.5 : 1.66, q.z * s + 0.42) - this.bz; // к короткому мячу делает шаг под стол
+    const l = Math.hypot(X, Z) || 1e-6, v = Math.min(this.P.speed * 1.15, l * 11), m = Math.min(1, 40 * dt / (Math.hypot(X / l * v - this.ux, Z / l * v - this.uz) || 1e-6));
+    this.ux += (X / l * v - this.ux) * m; this.uz += (Z / l * v - this.uz) * m; this.bx += this.ux * dt; this.bz += this.uz * dt;
   }
   /* попытка удара; вернёт true, если мяч отбит */
   tryHit(b, time) {
-    if (!this.c || this.missed || (b.z - this.c.z) * this.s < 0) return false;
+    if (!this.c || this.missed || (Math.abs(b.vz) < 1 ? time < this.c.t : (b.z - this.c.z) * this.s < 0)) return false; // почти отвесный мяч ждёт до намеченного мига
     const d = Math.hypot(b.x - this.x, b.y - this.y), P = this.P, s = this.s;
     if (time < this.c.t + 0.04 && (d > P.reach || b.y < this.c.y - 0.12)) return false; // мяч ещё не дошёл до точки удара
     if (d > P.reach || Math.abs(this.z - this.c.z) > 0.2) { this.missed = true; return false; }
-    const inc = Math.hypot(b.vx, b.vy, b.vz);
-    const r = this.solve(this.perceived(b)), k = P.ang * (0.6 + d / P.reach + inc / 11);
+    const inc = Math.hypot(b.vx, b.vy, b.vz), q = this.perceived(b); let r = this.solve(q); if (!r.ok) { this.safe(q); r = this.solve(q); }
+    // дрожь ракетки: дальше тянулся, быстрее мяч, сильнее свой мах, бил на бегу, слева или в корпус — труднее попасть
+    const run = Math.min(1, Math.hypot(this.vx, this.vz) / P.speed), jam = 1 - sstep(0.05, 0.2, Math.abs(b.x - this.jam)), n0 = this.m ? this.m.hits : 0;
+    const k = P.ang * (0.4 + d / P.reach + inc / 11 + Math.hypot(...r.W) / 22 + 0.8 * run + jam * P.elbow + (this.side < 0 ? 0.15 : 0) + Math.max(0, n0 - 8) * 0.04) * (this.known ? 0.7 : 1);
     this.th = r.th + gauss() * k; this.ph = r.ph + gauss() * k;
-    const n = normalOf(this.th, this.ph, s); this.hit = touchAt(time, b, n, r.W); const ok = racketHit(b, n, r.W);
-    this.c = null; this.kept = false; this.hx = clamp(-b.vx * 0.05, -0.25, 0.25); this.hz = s * rnd(1.65, 1.9);
+    const n = normalOf(this.th, this.ph, s); this.hit = touchAt(time, b, n, r.W); const ok = racketHit(b, n, r.W, P.rk);
+    this.c = null; this.kept = false; this.hx = clamp(-this.tg[0] * 0.25 + this.habit * 0.5, -0.5, 0.5); this.hz = s * rnd(1.65, 1.9);
     if (!ok) this.missed = true;
     return ok;
   }
   serve(b, time) {
-    const P = this.P, s = this.s; let r;
+    const P = this.P, s = this.s, f = this.foe(); let r;
     for (let i = 0; i < 4 && !(r && r.ok); i++) { // не вышло подобрать подачу — пробуем другую
-      const k = Math.random() * (P.side > 1 ? 1.6 : 1);
-      this.W = k < 0.4 ? [rnd(-1, 1), 2.6 * P.serve, -s * 2.4 * P.serve] : k < 0.75 ? [rnd(-1, 1), -2.4 * P.serve, -s * 2.2] : [(Math.random() < 0.5 ? -1 : 1) * 3 * P.serve, -0.6, -s * 2.3];
-      r = solveServe(b, this.W, rnd(-1, 1) * P.corner, -s * rnd(0.6, 1.1), s);
+      const k = Math.random() * (P.side > 1 ? 1.6 : 1), q = Math.random() < 0.5 ? -1 : 1, short = Math.random() < P.short, v = short ? 0.75 : 1;
+      this.W = k < 0.4 ? [rnd(-1, 1), (short ? 1 : 2.6) * P.serve, -s * 2.4 * P.serve * v] : k < 0.75 ? [rnd(-1, 1), -2.4 * P.serve, -s * 2.2 * v] : [q * 3 * P.serve, -0.6, -s * 2.3 * v];
+      const x = f && Math.random() < P.aim ? (f.x > 0 ? -1 : 1) * P.corner * rnd(0.8, 1.1) : rnd(-1, 1) * P.corner;
+      r = solveServe(b, this.W, x, -s * (short ? rnd(0.3, 0.42) : rnd(0.65, 1.15)), s, P.rk);
     }
     this.th = r.th + gauss() * P.ang * 0.25; this.ph = r.ph + gauss() * P.ang * 0.4;
-    const n = normalOf(this.th, this.ph, s); this.hit = touchAt(time, b, n, r.W); racketHit(b, n, r.W);
-    this.c = null; this.kept = false;
+    const n = normalOf(this.th, this.ph, s); this.hit = touchAt(time, b, n, r.W); racketHit(b, n, r.W, P.rk);
+    this.c = null; this.kept = false; this.hx = this.habit * 0.42;
+  }
+  /* Характер: три проигранных очка подряд, и робот меняет игру. Ошибался сам — играет осторожнее, не успевал — идёт в атаку */
+  learn(won, own) {
+    if (won) { this.fails = []; return ''; } this.fails.push(own ? 1 : 0); if (this.fails.length < 3) return '';
+    const calm = this.fails[0] + this.fails[1] + this.fails[2] > 1, B = this.base, was = this.mood; this.fails = []; this.mood = calm ? 'calm' : 'press'; if (was === this.mood) { this.mood = ''; this.P = B; return 'usual'; }
+    this.P = Object.assign({}, B, calm ? { power: B.power * 0.86, ang: B.ang * 0.85, corner: B.corner * 0.85, attack: B.attack * 0.75, aim: B.aim * 0.8, short: Math.min(0.6, B.short + 0.2), rip: B.rip * 0.5, rush: 0 } : { power: B.power * 1.06, attack: Math.min(0.95, B.attack + 0.25), aim: Math.min(0.95, B.aim + 0.25), third: Math.min(0.9, B.third + 0.3), rip: Math.min(1, B.rip + 0.2), short: Math.max(0.1, B.short - 0.15), chop: (B.chop || 0) * 0.4 });
+    return this.mood;
   }
 }
 
 /* ---------- Матч и правила ---------- */
 const nums = (a, n, lim) => Array.isArray(a) && a.length === n && a.every(v => typeof v === 'number' && Math.abs(v) < lim); // n чисел меньше lim
-const idx = s => s > 0 ? 0 : 1;
+const idx = s => s > 0 ? 0 : 1, KNOCK = 0.46, HOW = { smash: 'смэш', lob: 'свеча', drop: 'короткий' }; // KNOCK — сколько длится один стук мяча между очками
 /* Второй игрок считается в своей системе координат: мир, повёрнутый на 180° */
 const flip = b => { b.x = -b.x; b.z = -b.z; b.vx = -b.vx; b.vz = -b.vz; b.wx = -b.wx; b.wz = -b.wz; b.ns = -b.ns; b.cz = -b.cz; return b; };
 const newHuman = s => ({ s, x: 0.2, y: 1, z: 1.65, zt: 1.65, mx: 0, my: 0, hist: [], cool: 0, c: null, hit: null, th: 0, ph: 0, face: 0, mode: null, modeT: -9, style: '', auto: false });
 /* Соперник по сети: положение ракетки приходит от его компьютера */
 class Remote {
-  constructor() { this.remote = true; this.s = -1; this.x = 0; this.toX = 0; this.P = [0, 1, -1.7]; this.N = [0, 0, 1]; this.U = [0, 1, 0]; this.gP = this.P; this.gN = this.N; this.gU = this.U; this.c = null; }
+  constructor() { this.remote = true; this.s = -1; this.hand = this.sd = this.gS = 1; this.x = 0; this.toX = 0; this.P = [0, 1, -1.7]; this.N = [0, 0, 1]; this.U = [0, 1, 0]; this.gP = this.P; this.gN = this.N; this.gU = this.U; this.c = null; }
   reset() { } see() { } update() { } tryHit() { return false; }
 }
 class Match {
@@ -608,35 +673,46 @@ class Match {
     this.o = o; this.demo = !!o.demo; this.need = o.need || 2; this.time = 0;
     this.ball = newBall(); this.on = o.on || (() => { });
     this.net = o.net || null; this.train = !!o.train;
-    this.bots = [this.demo ? new Bot(1, o.level) : null, o.duo ? null : this.net ? new Remote() : new Bot(-1, o.bot || o.level)];
+    this.drill = this.train && o.drill || 0; // 1 — подача и атака третьим мячом, 2 — приём короткой подачи, 3 — игра в локоть
+    this.bots = [this.demo ? new Bot(1, o.bot1 || o.level) : null, o.duo ? null : this.net ? new Remote() : new Bot(-1, this.train ? Object.assign({}, COACH, this.drill === 2 ? { short: 1, serve: 0.9 } : this.drill ? {} : { ang: 0.02 }) : o.bot || o.level)];
     this.pts = [0, 0]; this.games = [0, 0]; this.history = [];
     this.firstServer = o.first || (Math.random() < 0.5 ? 1 : -1); this.seq = 0; this.said = this.pend = null;
-    this.stats = { longest: 0, fastest: 0, streak: 0, best: 0, win: [0, 0], err: [0, 0], srvN: [0, 0], srvW: [0, 0] }; this.feeds = 0;
+    this.stats = { longest: 0, fastest: 0, streak: 0, best: 0, win: [0, 0], err: [0, 0], srvN: [0, 0], srvW: [0, 0], log: [] }; this.feeds = 0; this.how = ['', ''];
     this.pl = newHuman(1); this.pl2 = o.duo ? newHuman(-1) : null; if (this.pl2) this.pl2.kbd = true; this.hum = [this.demo ? null : this.pl, this.pl2];
     this.assist = o.assist === undefined ? 1 : o.assist; this.pl.rk = RACKETS[o.racket || 0]; if (this.pl2) this.pl2.rk = RACKETS[o.racket2 || 0];
     if (o.keep) { this.pts = o.keep.pts.slice(); this.games = o.keep.games.slice(); this.history = o.keep.history.map(h => h.slice()); }
     this.newPoint();
   }
   get server() {
-    if (this.train) return this.feeds % 5 ? -1 : 1; // каждая пятая подача — ваша
+    if (this.train) return this.drill ? this.drill === 1 ? 1 : -1 : this.feeds % 5 ? -1 : 1; // на общей тренировке каждая пятая подача — ваша
     const t = this.pts[0] + this.pts[1], k = t >= 20 ? t : Math.floor(t / 2);
     return k % 2 ? -this.firstServer : this.firstServer;
   }
   newPoint() {
-    this.phase = 'ready'; this.pt = 0; this.pend = null; this.feeds++; this.srv = this.server; this.hits = 0; this.last = 0; this.let = false;
+    this.phase = 'ready'; this.pt = 0; this.pend = null; this.feeds++; this.srv = this.server; this.hits = 0; this.last = 0; this.let = this.halt = false; this.spot = null;
     for (const p of this.hum) if (p) { p.c = null; p.zt = 1.65; p.auto = false; }
     this.toX = this.hum[idx(this.srv)] ? 0.15 : this.net ? 0 : rnd(-0.35, 0.35);
-    for (const b of this.bots) if (b) { b.reset(); b.kept = false; b.W = null; if (b.s === this.srv) { b.hx = this.toX + b.s * 0.24; b.hz = b.s * 1.62; } }
+    for (const b of this.bots) if (b) { b.m = this; b.reset(); b.kept = false; b.W = null; if (b.s === this.srv) { b.hx = this.toX + (b.r || b.s) * 0.24; b.hz = b.s * 1.62; } }
+    const q = this.bots[idx(this.srv)], live = q && !q.remote && !this.train; this.taps = live ? Math.floor(rnd(0, 3.6)) : 0; this.tap = this.palm = 0; this.wait = live ? 1 + this.taps * KNOCK : 1.1; // между очками робот постукивает мячом о стол
     this.holdBall(); this.on('ready', { server: this.srv });
   }
   holdBall() {
     const b = this.ball, s = this.srv;
     const h = this.hum[idx(s)], q = this.bots[idx(s)]; if (h) this.toX = s * clamp(h.x, -0.6, 0.6); else if (q && q.remote) this.toX = q.toX;
     b.x = this.toX; b.y = 0.96; b.z = s * 1.5; b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = b.ns = b.nc = 0;
+    if (this.taps) { // рука идёт к столу, толкает мяч вниз и ловит; перед подбросом возвращается
+      const t = this.pt - 0.5, n = Math.floor(t / KNOCK), u = t - n * KNOCK, k = this.palm = sstep(0.1, 0.45, this.pt) * sstep(0, 0.3, this.wait - 0.15 - this.pt);
+      b.y += 0.05 * k; b.z -= s * 0.29 * k; if (t > 0 && n < this.taps) { b.y -= k * (u < 0.11 ? u * (1.55 + 4.9 * u) : u < 0.25 ? Math.max(0, 0.23 - (u - 0.11) * (2.33 - 4.9 * (u - 0.11))) : 0); if (u > 0.11 && n >= this.tap) { this.tap = n + 1; if (k > 0.7) this.on('tap', { x: b.x, z: b.z }); } }
+    }
+  }
+  /* щелчок пропускает паузу между очками */
+  hurry() {
+    const q = this.bots[idx(this.srv)]; if (this.net || this.train) return;
+    if (this.phase === 'dead' && this.pt > 0.35 && this.next !== 'game' && this.next !== 'match') this.pt = 1.8; else if (this.phase === 'ready' && q && this.pt > 0.1) this.wait = Math.min(this.wait, this.pt + 0.4);
   }
   toss() {
     if (this.phase !== 'ready' || this.pt < 0.25) return false;
-    this.phase = 'toss'; this.pt = 0; this.ball.vy = 2.65; for (const p of this.hum) if (p) p.auto = false; if (this.net && this.srv > 0) this.tell('toss', { x: this.toX }); this.on('toss', {}); return true;
+    this.phase = 'toss'; this.pt = 0; this.ball.vy = 2.65; for (const p of this.hum) if (p) { p.auto = false; p.sv = 0; } if (this.net && this.srv > 0) this.tell('toss', { x: this.toX }); this.on('toss', {}); return true;
   }
   award(side, why, fromNet) {
     if (this.phase === 'dead' || this.phase === 'over' || !this.decide('point', side, why, fromNet)) return;
@@ -645,8 +721,10 @@ class Match {
     this.phase = 'dead'; this.pt = 0; this.next = 'point';
     this.stats.longest = Math.max(this.stats.longest, this.hits);
     const i = idx(side), st = this.stats, v = idx(this.srv); this.pts[i]++;
-    if (why === 'Мяч не отбит' || why === 'Двойной отскок') st.win[i]++; else st.err[1 - i]++;
-    st.srvN[v]++; if (v === i) st.srvW[i]++;
+    const clean = why === 'Мяч не отбит' || why === 'Двойной отскок'; if (clean) st.win[i]++; else st.err[1 - i]++;
+    for (const q of this.bots) if (q && !q.remote) { const m = q.learn(q.s === side, !clean); if (m) this.on('mood', { s: q.s, mood: m }); }
+    st.srvN[v]++; if (v === i) st.srvW[i]++; const p = this.spot; // место последнего отскока у проигравшего и удар, которым взяли очко
+    st.log.push({ w: side, clean, why, how: this.hits > 1 || side === this.srv ? this.how[i] : '', x: p && p.s === -side ? p.x : null, z: p && p.s === -side ? p.z : 0 });
     const a = this.pts[i], o = this.pts[1 - i];
     let gameWon = false, matchWon = false;
     if (a >= 11 && a - o >= 2) {
@@ -664,8 +742,9 @@ class Match {
     if (this.net && s > 0) this.tell('hit', { b: [b.x, b.y, b.z, b.vx, b.vy, b.vz, b.wx, b.wy, b.wz], serve: !!serve, style: style || '' });
     this.stats.fastest = Math.max(this.stats.fastest, s > 0 ? sp : 0);
     const top = b.wx * Math.sign(b.vz), side = Math.hypot(b.wy, b.wz * 0);
-    const kind = style ? style : w < 60 ? 'накат' : Math.abs(top) >= side ? (top > 0 ? 'топспин' : 'подрезка') : 'боковое';
+    this.v = sp; const kind = style ? style : w < 60 ? 'накат' : Math.abs(top) >= side ? (top > 0 ? 'топспин' : 'подрезка') : 'боковое';
     this.on('hit', { s, serve, speed: sp * 3.6, rpm: w * 9.549, kind });
+    const m = this.bots[idx(s)]; this.how[idx(s)] = serve ? 'подача' : m && HOW[m.kind] || kind;
     const r = this.bots[idx(-s)]; if (r) r.see(true);
     for (const q of this.hum) if (q) this.replan(q);
   }
@@ -710,6 +789,11 @@ class Match {
     p.mx += (mx - p.mx) * 0.05; p.my += (my - p.my) * 0.05;
     p.hist.push(x, y, p.mx, p.my); if (p.hist.length > 440) p.hist.splice(0, 40);
   }
+  /* Второй игрок на клавиатуре: dir — куда бежит, act — 1 топспин, -1 подрезка. Мах растёт, пока держат клавишу; с замахом бежать труднее */
+  keyInput(p, dir, act, md) {
+    p.sw = act ? Math.min(1, (p.sw || 0) + DT / 0.4) : 0; const my = act > 0 ? lerp(2, 6.4, p.sw) : act < 0 ? -lerp(1.8, 4, p.sw) : 0;
+    p.kx = (p.kx || 0) + (dir * 4.4 * (1 - 0.3 * p.sw) - (p.kx || 0)) * 0.025; this.playerInput(clamp(p.x + p.kx * DT, -1.5, 1.5), p.y + ((p.c ? p.c.y : 1) - p.y) * 0.02, dir * (act || md ? 1.7 : 0.7), my, p);
+  }
   /* удар кнопкой: smash — смэш, lob — свеча снизу, drop — укороченный */
   setMode(m, p = this.pl) { if (m) { const n = p.mode !== m; p.mode = m; p.modeT = this.time; if (n && m === 'smash' && p.c && p.c.t - this.time > 0.22) this.replan(p); } else if (p.mode && this.time - p.modeT > 0.35) p.mode = null; }
   swingInfo(p, bx, by, back) {
@@ -720,11 +804,12 @@ class Match {
     }
     return { d, dx, dy, sp, mx, my };
   }
+  zone(p) { return this.pl2 ? this.assist ? 0.25 : 0.18 : this.assist ? 0.2 : 0.125; } // как далеко от мяча может быть ракетка в миг удара; «Вдвоём» у мыши и клавиатуры поровну
   playerTryHit(p) { const b = this.ball; if (p.s < 0) flip(b); const ok = this.stroke(p); if (p.s < 0) flip(b); if (ok) { this.struck(p.s, false, p.style); p.mode = null; } }
   stroke(p) {
     const b = this.ball; if (!p.c || this.last !== -p.s || this.opp !== 1 || p.cool > 0) return;
     if (this.time < p.c.t - 0.004 || b.z > p.c.z + 0.38) return;
-    const crossing = this.time < p.c.t + 0.012, rad = p.kbd ? 0.3 : this.assist ? 0.2 : 0.125;
+    const crossing = this.time < p.c.t + 0.012, rad = this.zone(p);
     const q = this.swingInfo(p, b.x, b.y, crossing ? 110 : 25); p.zt = Math.min(b.z, 2.3);
     if (q.d > rad) return;
     let { mx, my, sp } = q; const cap = 8; if (sp > cap) { mx *= cap / sp; my *= cap / sp; sp = cap; }
@@ -738,11 +823,12 @@ class Match {
     else if (Math.abs(mx) > 1 && Math.abs(mx) > Math.abs(my) * 1.3) { W = [mx * 1.15, Math.max(my, 0) * 0.9 + 0.12 * sp, -(1.2 + 1.05 * sp)]; style = 'боковой'; }
     else { W = [mx * 0.75, Math.max(my, 0) * lerp(1.12, 0.45, hi), -(1 + (1.55 + 0.2 * hi) * sp)]; style = sp < 0.5 ? 'блок' : low ? 'топспин снизу' : sp > 3.6 ? 'силовой топспин' : sp > 1.4 ? 'топспин' : 'накат'; }
     const lim = this.assist ? 0.62 : 0.72;
-    const tx = clamp(b.x * 0.35 + mx * 0.33, -lim, lim), tz = md === 'drop' ? -0.6 : md === 'smash' || md === 'lob' ? -1.08 : -clamp(0.85 + 0.07 * sp, 0.7, 1.12);
+    const tx = clamp(b.x * 0.35 + mx * 0.33, -lim, lim), near = 1 - sstep(1, 1.4, b.z), soft = md ? 0 : near * (1 - sstep(1.1, 1.9, sp)); // у самой сетки мягкий взмах кладёт мяч так же коротко
+    const tz = md === 'drop' ? -lerp(0.6, 0.42, near) : md === 'smash' || md === 'lob' ? -1.08 : -lerp(clamp(0.85 + 0.07 * sp, 0.7, 1.12), 0.42, soft); lo = lerp(lo, 0.2, soft);
     if (md !== 'smash') W[1] *= p.rk.up; W[2] *= p.rk.go; const r = solveShot(b, W, tx, tz, 1, lo, up, apex, p.rk);
     const k = this.assist ? 0.12 : 0.4, off = Math.max(0, q.d - 0.06) / (q.d || 1); // удар не центром ракетки
     // быстрый или закрученный мяч труднее удержать неподвижной ракеткой
-    const hard = (0.006 + 0.0035 * Math.max(0, Math.hypot(b.vx, b.vy, b.vz) - 5) + 0.00012 * Math.hypot(b.wx, b.wy, b.wz)) * (this.assist ? 1 : 1.5) * (md ? 0.4 : sp < 1 ? 1.4 : 0.6) * p.rk.ctl;
+    const hard = (0.006 + 0.0035 * Math.max(0, Math.hypot(b.vx, b.vy, b.vz) - 5) + 0.00012 * Math.hypot(b.wx, b.wy, b.wz)) * (this.assist ? 1 : 1.5) * (md === 'smash' ? lerp(1.25, 0.4, clamp(hi * 2, 0, 1)) : md ? 0.4 : sp < 1 ? 1.4 : 0.6) * p.rk.ctl;
     p.th = r.th - q.dy * off * k * (0.4 + sp / 6) + gauss() * hard; p.ph = r.ph - q.dx * off * k * (0.4 + sp / 6) + gauss() * hard;
     const n = normalOf(p.th, p.ph, 1), H = touchAt(this.time, b, n, r.W); if (!racketHit(b, n, r.W, p.rk)) return;
     p.hit = H; p.cool = 0.25; p.face = 1; p.c = null; p.style = style; return true;
@@ -750,15 +836,17 @@ class Match {
   playerServe(p) { const b = this.ball; if (p.s < 0) flip(b); const ok = this.serveStroke(p); if (p.s < 0) flip(b); if (ok) { this.struck(p.s, true); p.mode = null; } }
   serveStroke(p) {
     const b = this.ball; if (b.vy > 0 || b.y > 1.12 || p.cool > 0) return;
-    const q = this.swingInfo(p, b.x, b.y, 60); let { mx, my, sp } = q;
+    const q = this.swingInfo(p, b.x, b.y, 60); let { mx, my, sp } = q, tz = 0;
     if (q.d > 0.24 || sp < 0.7) { // взмаха не было: второй щелчок подаёт сам
       if (!p.auto || b.y > 1) return;
-      mx = clamp(-b.x * 1.5, -1, 1); my = 1.6; sp = 1.9;
-    }
+      mx = clamp(-b.x * 1.5, -1, 1); my = 1.6; sp = 1.9; tz = 0.83;
+    } else { p.sv = p.sv || this.time; if (this.time - p.sv < 0.05 && Math.hypot(p.mx, p.my) > sp * 0.985 && b.y > 0.9) return; }
     if (sp > 6) { mx *= 6 / sp; my *= 6 / sp; sp = 6; }
-    const W = [mx * 0.7, my * 0.85 * p.rk.up, -(1.6 + 0.5 * sp) * p.rk.go];
-    const lim = this.assist ? 0.6 : 0.7;
-    const r = solveServe(b, W, clamp(mx * 0.3 - b.x * 0.3, -lim, lim), -clamp(0.6 + 0.12 * sp, 0.6, 1.15), 1, p.rk);
+    const lim = this.assist ? 0.6 : 0.7; let r = null;
+    for (const f of [1, 0.6, 0.3, 0, -0.25]) { // крутой мах с низкой точки мяч через сетку не перекинет: ведём ракетку положе
+      const q = solveServe(b, [mx * 0.7 * Math.max(f, 0.3), my * 0.85 * p.rk.up * (my > 0 ? f : 1), -(1.6 + 0.5 * sp) * p.rk.go], clamp(mx * 0.3 - b.x * 0.3, -lim, lim), -(tz || 0.3 + 0.85 * sstep(1, 4.4, sp)), 1, p.rk);
+      if (!r || q.c < r.c - 0.02) r = q; if (r.c < 0.13) break;
+    } // мягкий взмах — короткая подача, резкий — длинная
     const k = this.assist ? 0.002 : 0.012; p.th = r.th + gauss() * k; p.ph = r.ph + gauss() * k;
     const n = normalOf(p.th, p.ph, 1), H = touchAt(this.time, b, n, r.W); if (!racketHit(b, n, r.W, p.rk)) return;
     p.hit = H; p.cool = 0.3; p.face = 1; p.zt = 1.6; p.style = 'подача'; return true;
@@ -769,19 +857,26 @@ class Match {
       if (t === h) { if (++this.own > 1) this.award(-h, 'Подача не перелетела сетку'); }
       else if (!this.own) this.award(-h, 'Подача без отскока на своей половине');
       else if (this.netT) return this.replay('Сетка — переподача');
-      else { this.isServe = false; this.opp = 1; if (h > 0) this.on('land', { x: this.ball.x, z: this.ball.z, kind: 'подача' }); this.legal(-h); }
+      else { this.isServe = false; this.opp = 1; this.bounceAt(t); if (h > 0) this.on('land', { x: this.ball.x, z: this.ball.z, kind: 'подача' }); this.legal(-h); }
       return;
     }
     if (t === h) { if (this.opp) this.award(h, 'Мяч не отбит'); else this.award(-h, this.netT ? 'Мяч в сетке' : 'Мяч на своей половине'); return; }
-    if (++this.opp > 1) this.award(h, 'Двойной отскок'); else { if (h > 0) { this.stats.streak++; this.stats.best = Math.max(this.stats.best, this.stats.streak); this.on('land', { x: this.ball.x, z: this.ball.z, kind: this.pl.style }); } this.legal(-h); }
+    if (++this.opp > 1) this.award(h, 'Двойной отскок'); else { this.bounceAt(t); if (h > 0) { this.stats.streak++; this.stats.best = Math.max(this.stats.best, this.stats.streak); this.on('land', { x: this.ball.x, z: this.ball.z, kind: this.pl.style }); if (this.drill) this.exam(); } this.legal(-h); }
   }
-  legal(r) { const b = this.bots[idx(r)]; if (b) b.see(false); else this.replan(this.hum[idx(r)]); }
+  bounceAt(s) { this.spot = { s, x: this.ball.x * s, z: this.ball.z * s }; }
+  /* Упражнение: оцениваем удар ученика в миг, когда мяч лёг на стол */
+  exam() {
+    const d = this.drill, b = this.ball, q = this.bots[1]; let ok = true, near = false; if (d < 3 && this.hits !== 4 - d) return; // третий мяч или приём подачи
+    if (d === 1) ok = this.v * 3.6 > 27; else if (d === 2) { const e = predict(b, -1, true).at(-1); near = !!e && e.y > T - 0.02; } else { const c = chooseContact(predict(b, -1, true), -1, null, 5, 3.6); ok = !!c && Math.abs(c.x - q.jam) < 0.2; }
+    this.halt = d < 3; this.on('drill', { ok, near });
+  }
+  legal(r) { if (this.halt) return; const b = this.bots[idx(r)]; if (b) b.see(false); else this.replan(this.hum[idx(r)]); }
   step(dt) {
     this.time += dt; this.pt += dt; const b = this.ball; for (const p of this.hum) if (p) { if (p.cool > 0) p.cool -= dt; p.z += (p.zt - p.z) * Math.min(1, dt * 11); }
     if (this.phase === 'ready') {
       const bot = this.bots[idx(this.srv)];
       this.holdBall();
-      if (bot && !bot.remote && this.pt > 1.1) this.toss();
+      if (bot && !bot.remote && this.pt > this.wait) this.toss();
     } else if (this.phase === 'toss') {
       fly(b, dt);
       const bot = this.bots[idx(this.srv)];
@@ -806,7 +901,7 @@ class Match {
         this.quiet += dt; if (this.quiet > 3) this.out();
         const w = this.pend; if (w && this.time - w.t > 2) { w.t = this.time; this.tell('ask', { h: this.hits, d: w.d, w: w.w, why: w.why }); }
         const r = -this.last, bot = this.bots[idx(r)];
-        if (this.phase === 'rally' && this.opp === 1) { if (bot) { if (bot.tryHit(b, this.time)) this.struck(r, false); } else this.playerTryHit(this.hum[idx(r)]); }
+        if (this.phase === 'rally' && this.opp === 1) { if (bot) { if (!this.halt && bot.tryHit(b, this.time)) { this.struck(r, false); if (this.drill === 3) bot.hx = rnd(-0.5, 0.5); } } else this.playerTryHit(this.hum[idx(r)]); }
       }
     }
     for (const q of this.bots) if (q) q.update(dt, this.time, b, this.phase === 'rally' && this.last === -q.s);
@@ -977,6 +1072,13 @@ const GRIP = {
     [[-.020, -.113, -.0255], [-.0368, -.110, .0045], [-.021, -.1095, .0215], [-.003, -.1105, .0215]], [[-.031, -.127, -.020], [-.0385, -.126, .007], [-.024, -.1255, .0205], [-.008, -.126, .0205]]],
   T: [[.0555, -.134, -.022], [.0305, -.100, .004], [.0145, -.0765, .0165], [-.0075, -.066, .0158]]
 };
+/* Хват пером: лезвие вниз, большой и указательный спереди, остальные пальцы сзади */
+const PEN = {
+  W: [.040, -.196, -.034], fwd: [-.02, .999, .03], pn: [-.94, 0, .34],
+  F: [[[.033, -.108, .004], [.036, -.080, .026], [.022, -.066, .029], [.004, -.057, .0175]], [[.039, -.104, -.015], [.036, -.066, -.031], [.021, -.046, -.031], [.004, -.034, -.0185]],
+    [[.041, -.108, -.035], [.037, -.072, -.049], [.024, -.046, -.043], [.010, -.028, -.0235]], [[.041, -.118, -.053], [.038, -.087, -.067], [.029, -.064, -.060], [.019, -.046, -.043]]],
+  T: [[.020, -.172, -.004], [.001, -.130, .027], [-.013, -.096, .028], [-.015, -.068, .0175]]
+};
 /* Раскрытая левая ладонь: на ней лежит мяч перед подачей */
 const PALM = {
   W: [0, 0, 0], fwd: [0, 1, 0], pn: [0, 0, 1],
@@ -1082,7 +1184,7 @@ function robotParts() {
   // глаза: спокойные, радостные, расстроенные
   const eyes = (h, arc, tilt) => { const g = new Geo(); for (const q of [-1, 1]) g.add(new Geo().grid(10, 18, (i, j) => { const u = j / 9 - 1, v = i / 5 - 1, k = Math.sqrt(1 - .75 * Math.pow(Math.abs(u), 3)), e = Math.max(Math.abs(u), Math.abs(v)); return HL_.at(H - .36 + .155 * u * Math.sqrt(1 - .3 * v * v), .012 + h * v * k + arc * (.5 - u * u) - tilt * u, e > .99 ? .004 : .0082); }), mir(q), GW); return g; };
   P.eyes = [eyes(.0165, 0, 0), eyes(.0065, .022, 0), eyes(.0105, 0, -.010)];
-  P.grip = gMech(GRIP); P.open = gMech(PALM); return P;
+  P.grip = gMech(GRIP); P.pen = gMech(PEN); P.open = gMech(PALM); return P;
 }
 /* Подстолье и стойки сетки. Брусья стоят там же, где UNDER в физике: мяч отскакивает от того, что видно */
 function tableParts() {
@@ -1367,7 +1469,7 @@ class Renderer {
     const mirror = (fb, y, unit) => {
       const mir = new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 2 * y, 0, 1]);
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb.f); gl.viewport(0, 0, fb.w, fb.h); gl.clearColor(.012, .013, .017, .98); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniformMatrix4fv(U.uVP, false, M4.mul(VP, mir)); gl.uniform3f(U.uCam, view.eye[0], 2 * y - view.eye[1], view.eye[2]); gl.uniform1f(U.uClip, 1); gl.uniform1f(U.uClipY, y + .002); gl.frontFace(gl.CW); pass(true, y > 0); gl.frontFace(gl.CCW);
+      gl.uniformMatrix4fv(U.uVP, false, M4.mul(VP, mir)); gl.uniform3f(U.uCam, view.eye[0], 2 * y - view.eye[1], view.eye[2]); gl.uniform1f(U.uClip, 1); gl.uniform1f(U.uClipY, y + .002); this.back = true; gl.frontFace(gl.CW); pass(true, y > 0); this.back = false; gl.frontFace(gl.CCW);
       gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, fb.t); gl.generateMipmap(gl.TEXTURE_2D);
     };
     mirror(this.rfl, 0, 2); mirror(this.tfl, T, 4);
@@ -1391,11 +1493,20 @@ class Renderer {
   item(o, U) {
     const gl = this.gl; gl.uniformMatrix4fv(U.uM, false, o.M); gl.uniform3fv(U.uCol, o.c); gl.uniform4f(U.uMat, o.r === undefined ? .5 : o.r, o.me || 0, o.e || 0, 0); gl.uniform1i(U.uKind, o.k || 0); gl.uniform1f(U.uAlpha, 1); gl.uniform1f(U.uS, o.b ? 1 : 0); if (o.b) gl.uniformMatrix4fv(U.uB, false, o.b);
     if (o.size) gl.uniform3fv(U.uSize, o.size); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.tex || this.white);
+    if (o.flip) gl.frontFace(this.back ? gl.CCW : gl.CW);
     gl.bindVertexArray(o.m.vao); if (o.m.ni) gl.drawElementsInstanced(gl.TRIANGLES, o.m.n, gl.UNSIGNED_INT, 0, o.m.ni); else gl.drawElements(gl.TRIANGLES, o.m.n, gl.UNSIGNED_INT, 0);
+    if (o.flip) gl.frontFace(this.back ? gl.CW : gl.CCW);
   }
 }
 
 /* ---------- Сцена ---------- */
+/* Оси ракетки в руке. roll — перекладка с форхенда на бэкхенд: поворот вокруг ручки. Левша (hand = -1) весь считается в зеркале, оси тоже зеркальные */
+const mirX = a => [-a[0], a[1], a[2]];
+function gripAxes(p, n, up, roll = 0, hand = 1) {
+  if (hand < 0) { p = mirX(p); n = mirX(n); up = mirX(up); }
+  const z0 = V.norm(n), x0 = V.norm(V.cross(up, z0)), y = V.cross(z0, x0), z = V.add(V.mul(z0, Math.cos(roll)), V.mul(x0, Math.sin(roll))), x = V.cross(y, z);
+  return { p, x, y, z, M: M4.basis(x, y, z, p), at: q => V.add(p, V.add(V.mul(x, q[0]), V.add(V.mul(y, q[1]), V.mul(z, q[2])))) };
+}
 class Scene {
   constructor(r) {
     this.r = r; this.st = []; this.feet = [null, null, null]; this.body = [{ x: 0, z: 2.2 }, { x: 0, z: -2.2 }, { x: 0, z: -2.2 }];
@@ -1445,11 +1556,11 @@ class Scene {
     const bp = robotParts(); this.bp = {}; for (const k in bp) this.bp[k] = Array.isArray(bp[k]) ? bp[k].map(q => m(q)) : m(bp[k]);
   }
   led2(lines) { const g = this.led.getContext('2d'); g.fillStyle = '#04070d'; g.fillRect(0, 0, 1024, 256); g.textBaseline = 'middle'; lines(g); this.r.tex(this.led, this.ledT); }
-  /* roll — перекладка с форхенда на бэкхенд: поворот вокруг ручки */
-  racket(out, p, n, up, roll = 0, hue = RACKETS[0].hue) {
-    const z0 = V.norm(n), x0 = V.norm(V.cross(up, z0)), y = V.cross(z0, x0), z = V.add(V.mul(z0, Math.cos(roll)), V.mul(x0, Math.sin(roll))), x = V.cross(y, z), M = M4.basis(x, y, z, p);
-    out.push({ m: this.rk, M, c: [1, 1, 1], k: 4, r: .5, sh: 1, tex: this.rkT, size: hue }); return { x, y, z, M, at: q => V.add(p, V.add(V.mul(x, q[0]), V.add(V.mul(y, q[1]), V.mul(z, q[2])))) };
+  racket(out, p, n, up, roll = 0, hue = RACKETS[0].hue, hand = 1) { // на ракетке надпись, поэтому её саму у левши не отражаем
+    const g = gripAxes(p, n, up, roll, hand); out.push({ m: this.rk, M: hand < 0 ? M4.basis([g.x[0], -g.x[1], -g.x[2]], mirX(g.y), mirX(g.z), p) : g.M, c: [1, 1, 1], k: 4, r: .5, sh: 1, tex: this.rkT, size: hue }); return g;
   }
+  /* отразить всё, что добавлено начиная с k-го */
+  mirror(out, k) { for (; k < out.length; k++) { const M = out[k].M = new Float32Array(out[k].M); for (const i of [0, 4, 8, 12]) M[i] = -M[i]; out[k].flip = 1; } }
   ik(a, b, l1, l2, pole) { let d = V.sub(b, a), l = V.len(d); const k = l > (l1 + l2) * .995 ? l / ((l1 + l2) * .995) : 1; l1 *= k; l2 *= k; const u = V.mul(d, 1 / l), c = clamp((l1 * l1 + l * l - l2 * l2) / (2 * l1 * l), -1, 1); let p = V.sub(pole, V.mul(u, V.dot(pole, u))); p = V.norm(p); return V.add(a, V.add(V.mul(u, l1 * c), V.mul(p, l1 * Math.sqrt(1 - c * c)))); }
   /* рука игрока: J — кисть, fr — её оси {x,y,z,M,at}, S — плечо, pole — куда отведён локоть */
   hand(out, J, m, fr, S, pole, size) {
@@ -1457,10 +1568,11 @@ class Scene {
     const d = V.norm(V.sub(el, w)), B = bend(J, [V.dot(d, fr.x), V.dot(d, fr.y), V.dot(d, fr.z)]), x = radial(J), y = V.mul(J.fwd, -1), A = M4.mul(M4.mul(fr.M, B), M4.basis(x, y, V.cross(x, y), J.W)), c = [.50, .29, .20];
     out.push({ m, M: fr.M, b: B, c, r: .48, k: 15, sh: 1 }, { m: this.band, M: A, c, r: .9, k: 15, sh: 1, size }, { m: this.arm, M: A, c, r: .50, k: 16, a: 1 });
   }
-  /* own — бот, чьё положение корпуса считает физика; mood: 0 спокоен, 1 рад, 2 расстроен */
-  robot(out, s, rp, rb, ballHand, dt, accent, i = idx(s), own, mood = 0) {
+  /* own — бот, чьё положение корпуса считает физика; mood: 0 спокоен, 1 рад, 2 расстроен; hand — рука, sd — 1 форхенд, -1 бэкхенд, pen — хват пером, palm — насколько ладонь с мячом повёрнута вниз */
+  robot(out, s, rp, rb, ballHand, dt, accent, i = idx(s), own, mood = 0, { hand = 1, sd = 1, pen = 0, palm = 0 } = {}) {
+    const lf = hand < 0, from = out.length, bx = lf ? -this.bx : this.bx; if (lf) { rp = mirX(rp); ballHand = ballHand && mirX(ballHand); own = own && { bx: -own.bx, bz: own.bz, P: own.P }; }
     const B = this.body[i], f = -s, rx = s > 0 ? 1 : -1, bp = this.bp, size = own && own.P && own.P.shell || [.58, .60, .63], put = (m, M) => out.push({ m, M, c: accent, size, k: 17, e: 2.4, sh: 1 }), bone = (m, a, b, z, l) => { const d = V.sub(b, a); put(m, along(a, d, z, V.len(d) / l)); };
-    if (own) { B.x = own.bx; B.z = own.bz; } else { const k = Math.min(1, dt * 7); B.x += (rp[0] - rx * .36 - B.x) * k; B.z += (s * Math.max(1.66, rp[2] * s + .42) - B.z) * k; }
+    if (own) { B.x = own.bx; B.z = own.bz; } else { const k = Math.min(1, dt * 7); B.x += (rp[0] - rx * lerp(-.2, .36, (sd + 1) / 2) - B.x) * k; B.z += (s * Math.max(1.66, rp[2] * s + .42) - B.z) * k; }
     const reach = clamp(B.z * s - rp[2] * s - .35, 0, 1), tw = clamp((rp[0] - B.x) * rx, -.3, .7) * .5;
     const bob = Math.sin(this.time * 5 + i) * .008, pel = [B.x, .86 + bob - reach * .06, B.z], F = [0, 0, f];
     const lean = .24 + reach * .55, up = V.norm([(rp[0] - B.x) * .16, Math.cos(lean), f * Math.sin(lean)]);
@@ -1470,12 +1582,12 @@ class Scene {
     put(bp.pel, M4.basis(Q.x, Q.y, Q.z, pel)); put(bp.chest, M4.basis(A.x, A.y, A.z, ch));
     const nk = at(ch, A, 0, .165, -.004), hd = V.add(nk, [0, .190, f * .035]); bone(bp.neck, nk, V.add(hd, [0, -.085, 0]), A.z, 1);
     // голова следит за мячом, глаза чуть опережают её
-    const lk = mood === 2 ? V.norm([.25 * Math.sin(this.time * 2), -.95, f * .4]) : V.norm(V.sub([this.bx, this.by, this.bz], hd)), lz = B.lk = B.lk ? V.norm(V.mix(B.lk, lk, Math.min(1, dt * 16))) : lk, hz = V.norm(V.add(V.mul(F, 1.2), lz)), hx = V.norm(V.cross([0, 1, 0], hz)), hy = V.cross(hz, hx), bl = (this.time * .27 + i * .37) % 1, g = clamp(V.dot(lk, hx) * .3, -.1, .1), ez = V.add(V.mul(hz, Math.cos(g)), V.mul(hx, Math.sin(g)));
+    const lk = mood === 2 ? V.norm([.25 * Math.sin(this.time * 2), -.95, f * .4]) : V.norm(V.sub([bx, this.by, this.bz], hd)), lz = B.lk = B.lk ? V.norm(V.mix(B.lk, lk, Math.min(1, dt * 16))) : lk, hz = V.norm(V.add(V.mul(F, 1.2), lz)), hx = V.norm(V.cross([0, 1, 0], hz)), hy = V.cross(hz, hx), bl = (this.time * .27 + i * .37) % 1, g = clamp(V.dot(lk, hx) * .3, -.1, .1), ez = V.add(V.mul(hz, Math.cos(g)), V.mul(hx, Math.sin(g)));
     put(bp.head, M4.basis(hx, hy, hz, hd)); { const sy = bl < .035 ? Math.max(.08, Math.abs(bl / .0175 - 1)) : 1; put(bp.eyes[mood], M4.basis(V.cross(hy, ez), hy, ez, V.add(hd, V.mul(hy, .012 * (1 - sy) + .006 * V.dot(lk, hy))), 1, sy, 1)); }
-    // руки: правая держит ракетку, левая — для равновесия или с мячом на ладони
+    // руки: правая держит ракетку, левая — для равновесия или с мячом
     const limb = (a, w, pole) => { const e = this.ik(a, w, .29, .27, pole); bone(bp.ua, a, e, V.sub(w, e), .29); bone(bp.fa, e, w, V.sub(a, e), .27); };
-    limb(at(ch, A, side * .245, .10, 0), rb.at(GRIP.W), [rx * .7, -1, -f * .5]); put(bp.grip, rb.M);
-    const L = ballHand ? { y: [0, 0, f], z: [0, 1, 0] } : mood === 1 ? { y: V.norm([-rx * .2, 1, 0]), z: [0, 0, f] } : { y: V.norm([rx * .25, .12, f]), z: V.norm([rx * .8, -.45, f * .15]) }, w0 = ballHand ? V.add(ballHand, [0, -.036, -f * .062]) : mood === 1 ? at(ch, A, -side * .34, .30 + .03 * Math.sin(this.time * 13), .10) : at(ch, A, -side * .30, mood ? -.30 : -.17, mood ? .16 : .27), q = B.l ? Math.min(1, dt * 14) : 1; B.l = B.l || L; B.w = B.w ? V.mix(B.w, w0, q) : w0; B.l = { y: V.norm(V.mix(B.l.y, L.y, q)), z: V.norm(V.mix(B.l.z, L.z, q)) };
+    limb(at(ch, A, side * .245, .10, 0), rb.at((pen ? PEN : GRIP).W), pen ? [rx, -.25, -f * .6] : [rx * .7, -1, -f * .5]); put(pen ? bp.pen : bp.grip, rb.M);
+    const pa = palm * Math.PI, L = ballHand ? { y: [0, 0, f], z: [rx * Math.sin(pa), Math.cos(pa), 0] } : mood === 1 ? { y: V.norm([-rx * .2, 1, 0]), z: [0, 0, f] } : { y: V.norm([rx * .25, .12, f]), z: V.norm([rx * .8, -.45, f * .15]) }, w0 = ballHand ? V.add(ballHand, V.add(V.mul(L.z, -.036), [0, 0, -f * .062])) : mood === 1 ? at(ch, A, -side * .34, .30 + .03 * Math.sin(this.time * 13), .10) : at(ch, A, -side * .30, mood ? -.30 : -.17, mood ? .16 : .27), q = B.l ? Math.min(1, dt * 14) : 1; B.l = B.l || L; B.w = B.w ? V.mix(B.w, w0, q) : w0; B.l = { y: V.norm(V.mix(B.l.y, L.y, q)), z: V.norm(V.mix(B.l.z, L.z, q)) };
     { const y = B.l.y, x = V.norm(V.cross(y, B.l.z)), z = V.cross(x, y); limb(at(ch, A, -side * .245, .10, 0), B.w, [-rx * .8, -1, -f * .4]); put(bp.open, M4.basis(x, y, z, B.w)); }
     // ноги: переступание
     if (!this.feet[i]) this.feet[i] = [-1, 1].map(q => ({ x: B.x + q * .27, z: B.z, y: 0, t: 1 }));
@@ -1485,8 +1597,9 @@ class Scene {
       if (ft.t < 1) { ft.t = Math.min(1, ft.t + dt / .17); const e = sstep(0, 1, ft.t); ft.x = lerp(ft.sx, tx, e); ft.z = lerp(ft.sz, tz, e); ft.y = .07 * Math.sin(Math.PI * ft.t); }
       const hip = V.add(pel, [q * .105, -.05, 0]), a = q * .22 * f, fz = [Math.sin(q * .22), 0, f * Math.cos(q * .22)], an = V.add([ft.x, .107 + ft.y, ft.z + f * .04], V.mul(fz, -.067)), kn = this.ik(hip, an, .43, .42, [q * .25, .1, f]);
       bone(bp.th, hip, kn, V.sub(an, kn), .43); bone(bp.shin, kn, an, V.sub(hip, kn), .42); put(bp.foot, M4.basis(V.cross([0, 1, 0], fz), [0, 1, 0], fz, [ft.x, ft.y, ft.z + f * .04]));
-    });
+    }); if (lf) this.mirror(out, from);
   }
+  clear() { this.feet = [null, null, null]; for (const b of this.body) b.l = b.w = b.lk = null; } // новые игроки: старые позы не тянем
 }
 </script>
 <script id="app">
@@ -1679,12 +1792,14 @@ class Relay {
 
 /* ---------- Состояние ---------- */
 const read = k => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }, write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
-const OPT = { play: [0, 1, 2, 3, 4], level: [0, 1, 2], need: [2, 3], assist: [1, 0], sound: [1, 2, 0], gfx: [0, 1, 2], tour: [0, 1, 2, 3, 4], racket: [0, 1, 2, 3], racket2: [0, 1, 2, 3], replay: [1, 0] }, opt = {}; // первое значение — по умолчанию
-{ const o = read('kruch'); for (const k in OPT) opt[k] = OPT[k].includes(o[k]) ? o[k] : OPT[k][0]; }
+const OPT = { play: [0, 1, 2, 3, 4], level: [0, 1, 2], need: [2, 3], assist: [1, 0], sound: [1, 2, 0], gfx: [0, 1, 2], foe: TOUR.map((_, i) => i), drill: [0, 1, 2, 3], racket: [0, 1, 2, 3], racket2: [0, 1, 2, 3], hand: [1, -1], hand2: [1, -1], replay: [1, 0] }, opt = {}; // первое значение — по умолчанию
+const FIVE = ['Тостер', 'Стенка', 'Юла', 'Молот', 'Профессор']; // раньше соперников было пять, и сохранялся только их номер
+{ const o = read('kruch'); for (const k in OPT) opt[k] = OPT[k].includes(o[k]) ? o[k] : OPT[k][0]; if (o.foe === undefined && FIVE[o.tour]) opt.foe = TOUR.findIndex(t => t.name === FIVE[o.tour]); }
 const save = () => write('kruch', opt);
-/* Рекорды. w и l — победы и поражения по уровням, tour — сколько соперников турнира пройдено */
+/* Рекорды. w и l — победы и поражения по уровням, beat — кого обыграли в турнире, drill — пройденные упражнения (по биту на каждое) */
 const num = v => Number.isFinite(v) && v > 0 ? v : 0, rec = {};
-const recLoad = o => { for (const k of ['w', 'l']) rec[k] = [0, 1, 2].map(i => num(o[k] && o[k][i])); for (const k of ['streak', 'fast', 'rally', 'tech']) rec[k] = num(o[k]); rec.tour = Math.min(TOUR.length, Math.floor(num(o.tour))); opt.tour = Math.min(opt.tour, rec.tour, TOUR.length - 1); };
+const recLoad = o => { for (const k of ['w', 'l']) rec[k] = [0, 1, 2].map(i => num(o[k] && o[k][i])); for (const k of ['streak', 'fast', 'rally', 'tech']) rec[k] = num(o[k]); rec.drill = num(o.drill) & 14; rec.beat = Array.isArray(o.beat) ? TOUR.map(t => t.name).filter(n => o.beat.includes(n)) : FIVE.slice(0, num(o.tour)); opt.foe = Math.min(opt.foe, reach()); };
+const beaten = i => rec.beat.includes(TOUR[i].name), reach = () => Math.min(TOUR.length - 1, TOUR.reduce((m, t, i) => beaten(i) ? i + 1 : m, 0)); // докуда открыт турнир
 recLoad(read('kruch-rec')); const recSave = () => write('kruch-rec', rec); let beat = {};
 function remember(k, v) { if (duo() || !(v > rec[k])) return; if (rec[k]) beat[k] = 1; rec[k] = v; }
 let R3, scn, game, mode = 'menu', paused = false;
@@ -1697,13 +1812,18 @@ const held = { smash: false, lob: false, drop: false }; let serves = 0, gets = 0
 /* Приёмы для тренировки: каждый нужно трижды положить на стол */
 const TECH = [['top', 'Топспин', 'взмах вверх', 'мах вверх'], ['cut', 'Подрезка', 'взмах вниз', 'мах вниз'], ['side', 'Боковой', 'взмах вбок', 'мах вбок'], ['smash', 'Смэш', 'держите левую кнопку мыши', 'держите «Смэш»'], ['lob', 'Свеча снизу', 'держите правую кнопку мыши', 'держите «Свеча»'], ['drop', 'Укороченный', 'держите пробел', 'держите «Коротко»'], ['serve', 'Подача', 'щёлкните и взмахните, подаёте каждый пятый мяч', 'коснитесь и махните, подаёте каждый пятый мяч']];
 const TECH_OF = { 'топспин': 'top', 'топспин снизу': 'top', 'силовой топспин': 'top', 'подрезка': 'cut', 'боковой': 'side', 'смэш': 'smash', 'силовой удар': 'smash', 'свеча снизу': 'lob', 'укороченный': 'drop', 'подача': 'serve' };
+/* Упражнения: название, задание, что сказать, когда вышло и когда нет */
+const DRILL = [null, ['Третий мяч', 'Подайте, а на ответ робота бейте сильно: махните резко вверх', 'Получилось', 'Слабо, махните резче'], ['Короткие', 'Робот подаёт коротко. Верните мяч на стол, а лучше тоже коротко: мягко махните вниз', 'Принято', '', 'Принято коротко, отлично'], ['В локоть', 'Бейте в зелёное кольцо: оттуда роботу неудобно играть и справа, и слева', 'Точно в локоть', '']], GOOD = 10;
 /* За что дали очко: [ошиблись вы, ошибся соперник] */
 const WHY = { 'Аут': ['Мяч улетел в аут', 'Соперник попал в аут'], 'Мяч в сетке': ['Вы попали в сетку', 'Соперник попал в сетку'], 'Мяч на своей половине': ['Мяч не перелетел через сетку', 'Соперник не перебросил мяч через сетку'], 'Мяч не отбит': ['Вы не отбили мяч', 'Соперник не отбил мяч'], 'Двойной отскок': ['Мяч дважды отскочил на вашей стороне', 'Мяч дважды отскочил у соперника'], 'Подача не перелетела сетку': ['Ваша подача не перелетела сетку', 'Подача соперника не перелетела сетку'], 'Подача без отскока на своей половине': ['Подача без отскока на вашей половине', 'Соперник подал без отскока на своей половине'] };
 const reason = (why, side) => { const l = idx(-side); return duo() ? names()[l] + ': ' + why[0].toLowerCase() + why.slice(1) : WHY[why] ? WHY[why][l] : why; };
 
+/* Робот проиграл три очка подряд и сменил игру */
+const MOOD = { calm: ' играет осторожнее', press: ' идёт в атаку', usual: ' возвращается к своей игре' }; let moodT = '';
 function msg(a, b, t = 1.6, cls = '') { $('msg').className = 'show ' + cls; $('msgA').textContent = a; $('msgB').textContent = b || ''; msgT = t; }
 function hud() {
   const N = names(), tr = game.train; $('n0').textContent = N[0]; $('n1').textContent = N[1]; $('score').classList.toggle('train', tr);
+  if (game.drill) { const q = DRILL[game.drill], end = game.good >= GOOD; $('streak').innerHTML = `<b>${game.good}</b> ${end ? 'получилось' : 'из ' + GOOD}<span>${q[0]}${end ? ', пройдено ✓' : ''}</span>`; $('tech').innerHTML = `<li class="cur"><p>${q[1]}</p></li>`; ledTitle(); return; }
   if (tr) { $('streak').innerHTML = `<b>${game.stats.streak}</b> на столе подряд<span>лучшая серия: ${Math.max(rec.streak, game.stats.best)}</span>`; techList(); ledTitle(); return; }
   $('g0').textContent = game.games[0]; $('g1').textContent = game.games[1]; $('p0').textContent = game.pts[0]; $('p1').textContent = game.pts[1];
   $('s0').classList.toggle('on', game.server > 0); $('s1').classList.toggle('on', game.server < 0);
@@ -1726,14 +1846,21 @@ function onEvent(e, d) {
     if (live && game.hum[idx(d.s)]) { if (d.s > 0) { stat('stat', d); statT = 2.2; } else { stat('stat2', d); statT2 = 2.2; } cams[idx(d.s)].kick = Math.min(1.6, d.speed / 55); if (touch && navigator.vibrate) navigator.vibrate(12); }
     if (live && (d.s > 0 || !learn)) $('hint').classList.remove('show'); }
   if (e === 'land' && live && game.train) { marks.push([d.x, d.z, 3]); if (marks.length > 12) marks.shift(); remember('streak', game.stats.best);
-    const q = TECH_OF[d.kind], t = game.tech; if (q && ++t[q] === 3) { const all = TECH.every(a => t[a[0]] >= 3); if (all) { rec.tech = 1; recSave(); party(90); } msg(all ? 'Все приёмы освоены' : TECH.find(a => a[0] === q)[1] + ': получается', all ? 'Пора на турнир' : '', all ? 3 : 1.3, 'good'); Snd.clap(all ? 1 : .3); }
+    const q = !game.drill && TECH_OF[d.kind], t = game.tech; if (q && ++t[q] === 3) { const all = TECH.every(a => t[a[0]] >= 3); if (all) { rec.tech = 1; recSave(); party(90); } msg(all ? 'Все приёмы освоены' : TECH.find(a => a[0] === q)[1] + ': получается', all ? 'Пора на турнир' : '', all ? 3 : 1.3, 'good'); Snd.clap(all ? 1 : .3); }
     hud(); }
+  if (e === 'tap') Snd.play('table', 1.6, d.x, d.z < 0); // робот стучит мячом перед подачей
   if (e === 'contact') {
     const far = d.z < 0; if (d.ev & EV_TABLE) Snd.play('table', d.imp, d.x, far); if (d.ev & EV_NET) Snd.play('net', d.imp, d.x);
     if (d.ev & EV_FLOOR) Snd.play('floor', d.imp, d.x, far); if (d.ev & (EV_WALL | EV_SIDE)) Snd.play('wall', d.imp, d.x, far); if (d.ev & EV_BODY) Snd.play('body', d.imp, d.x, far);
   }
   if (!live) return;
-  if (e === 'ready') { hud(); trail = []; learn = false; $('stat').classList.remove('show'); statT = 0; if (d.server < 0 && duo()) { $('hint').innerHTML = 'Подача игрока 2: <b>W</b> подбросить, ещё раз <b>W</b> ударить'; $('hint').classList.add('show'); } else if (d.server > 0) { $('hint').innerHTML = ++serves > 4 ? (duo() ? 'Подача игрока 1' : 'Ваша подача') : (duo() ? 'Подача игрока 1. ' : 'Ваша подача. ') + (touch ? '<b>Коснитесь экрана</b>, чтобы подбросить мяч, и махните вверх, когда он опускается' : '<b>Щёлкните</b>, чтобы подбросить мяч, и взмахните мышью, когда он опускается'); $('hint').classList.add('show'); } else if (!duo() && rec.rally < 6 && ++gets < 7) { learn = true; $('hint').innerHTML = 'Подаёт соперник. ' + (touch ? '<b>Ведите ракетку пальцем</b> к светлому кольцу и махните вверх, когда мяч подлетит' : 'Ведите ракетку к светлому кольцу и <b>взмахните мышью вверх</b>, когда мяч подлетит'); $('hint').classList.add('show'); } else $('hint').classList.remove('show'); }
+  if (e === 'drill') {
+    const q = DRILL[game.drill]; if (d.ok && ++game.good === GOOD) { rec.drill |= 1 << game.drill; recSave(); modeUI(); msg('Упражнение пройдено', rec.drill === 14 ? 'Все три готовы, пора на турнир' : 'Можно играть дальше или выбрать другое', 3, 'good'); party(90); Snd.clap(1); }
+    else if (!(d.ok && msgT > 1)) { const m = d.near ? q[4] : d.ok ? q[2] : q[3]; if (m) msg(m, '', .9, d.ok ? 'good' : ''); } hud();
+  }
+  if (e === 'mood') moodT = names()[1] + MOOD[d.mood];
+  if (e === 'ready' && moodT) { msg(moodT, '', 1.7); moodT = ''; }
+  if (e === 'ready') { hud(); trail = []; learn = false; $('stat').classList.remove('show'); statT = 0; if (d.server < 0 && duo()) { $('hint').innerHTML = 'Подача игрока 2: <b>W</b> подбросить, ещё раз <b>W</b> ударить'; $('hint').classList.add('show'); } else if (d.server > 0) { $('hint').innerHTML = ++serves > 4 ? (duo() ? 'Подача игрока 1' : 'Ваша подача') : (duo() ? 'Подача игрока 1. ' : 'Ваша подача. ') + (touch ? '<b>Коснитесь экрана</b>, чтобы подбросить мяч, и махните вверх, когда он опускается. Мягко — короткая подача, резко — длинная' : '<b>Щёлкните</b>, чтобы подбросить мяч, и взмахните мышью, когда он опускается. Мягко — короткая подача, резко — длинная'); $('hint').classList.add('show'); } else if (!duo() && rec.rally < 6 && ++gets < 7) { learn = true; $('hint').innerHTML = 'Подаёт соперник. ' + (touch ? '<b>Ведите ракетку пальцем</b> к светлому кольцу и махните вверх, когда мяч подлетит' : 'Ведите ракетку к светлому кольцу и <b>взмахните мышью вверх</b>, когда мяч подлетит'); $('hint').classList.add('show'); } else $('hint').classList.remove('show'); }
   if (e === 'retoss' && (game.srv > 0 || duo())) msg('Мяч не задет', 'Подбросьте ещё раз', 1.2);
   if (e === 'let') msg('Переподача', 'Мяч задел сетку', 1.4);
   if (e === 'point' && !game.train) { since++; due = !d.gameWon && !game.net && Reel.worth(tape.cur, since); }
@@ -1741,24 +1868,46 @@ function onEvent(e, d) {
     const s = game.stats; remember('rally', s.longest); remember('fast', s.fastest * 3.6); if (game.train) remember('streak', s.best); recSave();
     hud(); const me = d.side > 0 || duo(), ace = d.hits === 1 && d.why === 'Мяч не отбит'; if (game.train) { if (d.side < 0) msg(reason(d.why, d.side), '', .9); return; }
     msg(duo() ? 'Очко: ' + names()[idx(d.side)].toLowerCase() : me ? (ace ? 'Эйс!' : 'Ваше очко') : ace ? 'Эйс соперника' : 'Очко соперника', reason(d.why, d.side), 1.6, me ? 'good' : ''); if (me || d.hits > 6) { Snd.clap(clamp(d.hits / 14, .15, 1) * (d.gameWon ? 1.4 : 1)); } if (me) cheer = clamp(.3 + d.hits / 14, 0, 1); }
-  if (e === 'match' && !duo() && !game.net) { const w = game.games[0] > game.games[1]; if (game.o.bot) { if (w) rec.tour = Math.max(rec.tour, opt.tour + 1); } else rec[w ? 'w' : 'l'][opt.level]++; recSave(); modeUI(); }
+  if (e === 'match' && !duo() && !game.net) { const w = game.games[0] > game.games[1]; if (game.o.bot) { if (w && !beaten(opt.foe)) rec.beat.push(TOUR[opt.foe].name); } else rec[w ? 'w' : 'l'][opt.level]++; recSave(); modeUI(); }
   if (e === 'game' || e === 'match') { const g = game; setTimeout(() => { if (g === game) endScreen(e === 'match'); }, 0); }
 }
 function endScreen(match) {
-  const last = game.history[game.history.length - 1], won = last[0] > last[1], N = names(), tour = match && !!game.o.bot, champ = tour && won && opt.tour === TOUR.length - 1, S = game.stats, own = i => S.srvN[i] ? `${S.srvW[i]} из ${S.srvN[i]}` : '—';
+  const last = game.history[game.history.length - 1], won = last[0] > last[1], N = names(), tour = match && !!game.o.bot, champ = tour && won && opt.foe === TOUR.length - 1, S = game.stats, own = i => S.srvN[i] ? `${S.srvW[i]} из ${S.srvN[i]}` : '—';
   $('endT').textContent = duo() ? (match ? 'Матч выиграл ' : 'Партию взял ') + N[won ? 0 : 1].toLowerCase() : champ ? 'Вы чемпион турнира' : match ? (won ? 'Победа в матче' : 'Матч проигран') : (won ? 'Партия ваша' : 'Партия за соперником');
   $('endS').textContent = match ? `${game.games[0]} : ${game.games[1]}` : `${last[0]} : ${last[1]}`;
   $('endL').textContent = 'Партии: ' + game.history.map(h => h.join(':')).join(', ');
   table('endX', ['', ...N], ['Выигрышные удары', ...S.win], ['Ошибки', ...S.err], ['Очки на своей подаче', own(0), own(1)]);
   $('endI').textContent = `Самый длинный розыгрыш: ${S.longest} уд.${beat.rally ? ' — рекорд' : ''}` + (duo() ? '' : `\nСамый быстрый ваш удар: ${Math.round(S.fastest * 3.6)} км/ч${beat.fast ? ' — рекорд' : ''}`);
-  const on = tour && won && !champ; $('endGo').textContent = on ? 'Дальше: ' + TOUR[opt.tour + 1].name : tour && !won ? 'Реванш' : match ? 'Сыграть ещё раз' : 'Следующая партия';
-  $('endGo').onclick = () => { Snd.init(); if (on) { opt.tour++; save(); modeUI(); } if (match) again(); else { if (link) link.send('next', {}); next(); } };
-  $('endRp').hidden = !tape.best.n; $('msg').className = ''; msgT = 0; ui('end'); if (match && (won || duo())) { party(champ ? 260 : 120); dimT = .7; Snd.clap(1); cheer = 1; }
+  const on = tour && won && !champ; $('endGo').textContent = on ? 'Дальше: ' + TOUR[opt.foe + 1].name : tour && !won ? 'Реванш' : match ? 'Сыграть ещё раз' : 'Следующая партия';
+  $('endGo').onclick = () => { Snd.init(); if (on) { opt.foe++; save(); modeUI(); } if (match) again(); else { if (link) link.send('next', {}); next(); } };
+  review(); $('endRp').hidden = !tape.best.n; $('msg').className = ''; msgT = 0; ui('end'); if (match && (won || duo())) { party(champ ? 260 : 120); dimT = .7; Snd.clap(1); cheer = 1; }
+}
+/* Разбор: где терялись мячи, чем взяты очки и что с этим делать */
+const SUM = { 'топспин снизу': 'топспин', 'силовой топспин': 'топспин', 'боковое': 'боковой', 'силовой удар': 'смэш', 'свеча снизу': 'свеча', 'укороченный': 'короткий', '': 'ошибка на подаче' };
+function review() {
+  const L = game.stats.log, B = $('endB'), two = duo(), show = L.length > 7; B.hidden = !show; $('end').classList.toggle('wide', show); if (!show) return;
+  const dot = q => { const f = q.w > 0 ? -1 : 1, x = ((q.x * f + HW) * 100).toFixed(1), y = ((q.z * f + HL) * 100).toFixed(1), c = q.w > 0 ? '#7db4ff' : '#ff8a3d'; return q.x === null ? '' : `<circle cx="${x}" cy="${y}" r="4.6" ${q.clean ? `fill="${c}"` : `fill="none" stroke="${c}" stroke-width="2.6"`}/>`; }; // в системе того, кто потерял мяч
+  const by = s => { const n = {}; for (const q of L) if (q.w === s) { const k = SUM[q.how] || q.how; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('') || '<li><span>нет</span></li>'; };
+  const kill = [1, -1].map(s => L.filter(q => q.w === s).length);
+  B.innerHTML = `<h3>Где терялись мячи</h3><div><svg viewBox="-3 -3 158.5 280" role="img" aria-label="Стол сверху: ваша половина снизу"><rect x="0" y="0" width="152.5" height="274" rx="2" fill="#0d2347" stroke="#dfe6ef" stroke-width="2"/><path d="M76.25 0V274" stroke="#dfe6ef" stroke-width=".7" opacity=".5"/><path d="M-3 137H155.5" stroke="#dfe6ef" stroke-width="2.4"/>${L.map(dot).join('')}</svg><div><h4>${two ? 'Очки игрока 1' : 'Ваши очки'}: ${kill[0]}</h4><ul>${by(1)}</ul><h4>${two ? 'Очки игрока 2' : 'Очки соперника'}: ${kill[1]}</h4><ul>${by(-1)}</ul></div></div><p class="key">${two ? 'Половина игрока 1' : 'Ваша половина'} снизу. <span><i></i>не отбит</span> <span><i class="o"></i>ошибка</span></p>${two ? '' : `<p>${advice(L)}</p>`}`;
+}
+/* Один совет: самая заметная причина потерянных очков */
+function advice(L) {
+  const M = L.filter(q => q.w < 0), n = M.length, part = f => M.filter(f).length / n, a = []; if (n < 5) return 'Почти без ошибок. Попробуйте соперника посильнее.'; const add = (k, need, t) => { if (k >= need) a.push([k / need, t]); }, miss = q => q.clean;
+  add(part(q => q.why === 'Аут'), .3, 'Много мячей ушло в аут. Махайте вверх: топспин сам опускает мяч на стол.');
+  add(part(q => /сетк|своей/.test(q.why) && !/^Подача/.test(q.why)), .3, 'Много мячей в сетке. Против подрезки махайте вверх сильнее.');
+  add(part(q => /^Подача/.test(q.why)), .15, 'Очки уходят на подаче. Взмахните, когда мяч опустится почти до стола, и не спешите.');
+  add(part(q => miss(q) && q.x !== null && q.z < .5), .2, 'Не достаёте короткие мячи у сетки. Ведите к ним ракетку сразу и отвечайте мягким взмахом.');
+  add(part(q => miss(q) && q.x !== null && q.z >= .5 && q.x > .25), .25, 'Чаще всего обыгрывают справа. После своего удара возвращайте ракетку к середине.');
+  add(part(q => miss(q) && q.x !== null && q.z >= .5 && q.x < -.25), .25, 'Чаще всего обыгрывают слева. После своего удара возвращайте ракетку к середине.');
+  add(part(q => q.how === 'смэш'), .22, 'Соперник добивает высокие мячи. Играйте ниже: топспином или коротко.');
+  add(part(q => q.how === 'подача'), .2, 'Трудно принимать подачи. Смотрите, куда крутится мяч: подрезку поднимайте взмахом вверх.');
+  a.sort((p, q) => q[0] - p[0]); return a.length ? a[0][1] : 'Слабого места не видно: очки терялись поровну. Попробуйте чаще атаковать высокие мячи.';
 }
 const table = (id, head, ...rows) => { $(id).textContent = ''; for (const [i, r] of [head, ...rows].entries()) for (const c of r) { const e = document.createElement('span'); e.textContent = c; if (!i) e.className = 'h'; $(id).append(e); } };
 function records() {
   const pct = i => { const n = rec.w[i] + rec.l[i]; return n ? rec.w[i] + ' : ' + rec.l[i] : '—'; };
-  table('recT', ['', '', ''], ...LEVELS.map((l, i) => [l.name + ' робот, победы и поражения', '', pct(i)]), ['Турнир, пройдено соперников', '', rec.tour + ' из ' + TOUR.length], ['Самый быстрый удар', '', rec.fast ? Math.round(rec.fast) + ' км/ч' : '—'], ['Самый длинный розыгрыш', '', rec.rally ? rec.rally + ' уд.' : '—'], ['Серия на тренировке', '', rec.streak || '—'], ['Все приёмы на тренировке', '', rec.tech ? 'освоены' : '—']);
+  table('recT', ['', '', ''], ...LEVELS.map((l, i) => [l.name + ' робот, победы и поражения', '', pct(i)]), ['Турнир, пройдено соперников', '', rec.beat.length + ' из ' + TOUR.length], ['Самый быстрый удар', '', rec.fast ? Math.round(rec.fast) + ' км/ч' : '—'], ['Самый длинный розыгрыш', '', rec.rally ? rec.rally + ' уд.' : '—'], ['Серия на тренировке', '', rec.streak || '—'], ['Все приёмы на тренировке', '', rec.tech ? 'освоены' : '—'], ['Упражнения', '', [1, 2, 3].filter(i => rec.drill >> i & 1).length + ' из 3']);
   $('recX').textContent = 'Сбросить рекорды и турнир'; ui('rec');
 }
 /* Конфетти победителю */
@@ -1780,13 +1929,15 @@ const k2 = { KeyA: false, KeyD: false, KeyW: false, KeyS: false, KeyQ: false, Ke
 function settings(from) { back = from; ui('set'); }
 function launch(o) {
   filmStop(); due = false; since = 2;
-  mode = 'play'; conf = []; beat = {}; hold0 = 0; capS = 1; game = new Match(Object.assign({ level: opt.level, need: opt.need, assist: opt.assist, racket: opt.racket, racket2: opt.racket2, on: (e, d) => game && onEvent(e, d) }, o)); game.tech = Object.fromEntries(TECH.map(q => [q[0], 0]));
-  if (game.pl2) game.pl2.x = 0; scn.feet = [null, null, null]; hands = [newHand(), newHand()]; vis = [0, 0, 0]; marks = []; R3.split = game.pl2 ? 2 : 1;
-  $('lvl').textContent = game.net || game.pl2 ? '' : game.o.bot ? opt.tour + 1 + ' из ' + TOUR.length : LEVELS[opt.level].name; msgT = 0; $('msg').className = ''; $('stat').classList.remove('show'); $('stat2').classList.remove('show'); $('lag').textContent = ''; free(); ui(''); if (!game.train) tape.watch(game); onEvent('ready', { server: game.srv });
+  mode = 'play'; conf = []; beat = {}; hold0 = 0; capS = 1; game = new Match(Object.assign({ level: opt.level, need: opt.need, assist: opt.assist, racket: opt.racket, racket2: opt.racket2, on: (e, d) => game && onEvent(e, d) }, o)); game.good = 0; moodT = ''; game.tech = Object.fromEntries(TECH.map(q => [q[0], 0]));
+  if (game.pl2) game.pl2.x = 0; scn.clear(); hands = [newHand(), newHand()]; vis = [0, 0, 0]; marks = []; R3.split = game.pl2 ? 2 : 1;
+  $('lvl').textContent = game.net || game.pl2 ? '' : game.o.bot ? opt.foe + 1 + ' из ' + TOUR.length : LEVELS[opt.level].name; msgT = 0; $('msg').className = ''; $('stat').classList.remove('show'); $('stat2').classList.remove('show'); $('lag').textContent = ''; free(); ui(''); if (!game.train) tape.watch(game); onEvent('ready', { server: game.srv });
 }
-function start() { if (link) return again(); launch(opt.play === 1 ? { train: true, level: 0 } : opt.play === 2 ? { duo: true } : opt.play === 4 ? { bot: TOUR[opt.tour], need: opt.tour === TOUR.length - 1 ? 3 : 2 } : {}); }
+function start() { if (link) return again(); launch(opt.play === 1 ? { train: true, level: 0, drill: opt.drill } : opt.play === 2 ? { duo: true } : opt.play === 4 ? { bot: TOUR[opt.foe], need: opt.foe === TOUR.length - 1 ? 3 : 2 } : {}); }
+const rival = () => opt.play === 4 ? TOUR[opt.foe] : undefined; // кого показать на заднем плане меню
+function stage() { scn.clear(); trail = []; game = new Match({ demo: true, level: 2, bot: rival(), need: 99, on: (e, d) => game && onEvent(e, d) }); }
 function demo(stay) { // stay — показать меню за панелью, но приглашение не забывать
-  filmStop(); if (mode === 'play') recSave(); mode = 'menu'; conf = []; if (stay !== true) { const r = room; room = null; if (r) { clearInterval(r.tick); setTimeout(() => r.close(), link ? 400 : 0); } if (link) { link.leave(); link = null; } hold(null); setHash(''); } R3.split = 1; scn.feet = [null, null, null]; game = new Match({ demo: true, level: 2, need: 99, on: (e, d) => game && onEvent(e, d) });
+  filmStop(); if (mode === 'play') recSave(); mode = 'menu'; conf = []; if (stay !== true) { const r = room; room = null; if (r) { clearInterval(r.tick); setTimeout(() => r.close(), link ? 400 : 0); } if (link) { link.leave(); link = null; } hold(null); setHash(''); } R3.split = 1; stage();
   for (const k of ['hint', 'stat', 'stat2']) $(k).classList.remove('show'); $('msg').className = ''; ledTitle(); ui('menu');
 }
 function pause(v, fromNet) {
@@ -1822,7 +1973,7 @@ function onNet(k, m) {
   }
   if (k === 'hi') { link.hi = true; return; }
   if (!g) return;
-  if (k === 'pose') { if (nums(m.p, 3, 9) && nums(m.n, 3, 2) && nums(m.u, 3, 2)) { const q = g.bots[1], f = a => [-a[0], a[1], -a[2]]; q.gP = f(m.p); q.gN = f(m.n); q.gU = f(m.u); if (RACKETS[m.r]) q.hue = RACKETS[m.r].hue; if (g.phase === 'ready' && Number.isFinite(m.x)) q.toX = clamp(-m.x, -.6, .6); } }
+  if (k === 'pose') { if (nums(m.p, 3, 9) && nums(m.n, 3, 2) && nums(m.u, 3, 2)) { const q = g.bots[1], f = a => [-a[0], a[1], -a[2]]; q.gP = f(m.p); q.gN = f(m.n); q.gU = f(m.u); if (RACKETS[m.r]) q.hue = RACKETS[m.r].hue; q.hand = m.h === -1 ? -1 : 1; q.gS = Number.isFinite(m.b) ? clamp(m.b, -1, 1) : 1; if (g.phase === 'ready' && Number.isFinite(m.x)) q.toX = clamp(-m.x, -.6, .6); } }
   else if (k === 'toss' || k === 'let' || k === 'point' || k === 'ask') g.fromNet(k, m);
   else if (k === 'hit') { const b = g.ball, o = [b.x, b.y, b.z], ph = g.phase; g.fromNet(k, m, clamp(link.rtt / 2, 0, .25)); if (ph !== 'dead') { vis = [o[0] - b.x, o[1] - b.y, o[2] - b.z]; if (V.len(vis) > 1.2) vis = [0, 0, 0]; } }
   else if (k === 'next') { if (g.next === 'game' && (g.phase === 'over' || g.phase === 'dead')) next(); }
@@ -1994,11 +2145,7 @@ function rayAt(nx, ny, z) { // точка на вертикальной плос
   const e = cam.eye, F = V.norm(V.sub(cam.at, e)), X = V.norm(V.cross(F, [0, 1, 0])), U = V.cross(X, F), t = Math.tan(cam.fov / 2), a = innerWidth / R3.split / innerHeight;
   const d = V.add(F, V.add(V.mul(X, nx * t * a), V.mul(U, ny * t))), k = (z - e[2]) / Math.min(-.05, d[2]); return [e[0] + d[0] * k, e[1] + d[1] * k];
 }
-function keysPlayer(p) { // второй игрок: клавиатура
-  const dir = (k2.KeyD ? 1 : 0) - (k2.KeyA ? 1 : 0), sw = k2.KeyW ? 3.6 : k2.KeyS ? -2.6 : 0, md = k2.KeyE ? 'smash' : k2.KeyQ ? 'lob' : k2.KeyF ? 'drop' : null;
-  p.kx = (p.kx || 0) + (dir * 2.9 - (p.kx || 0)) * .012; const x = clamp(p.x + p.kx * DT, -1.5, 1.5); let y = p.y; y += ((p.c ? p.c.y : 1) - y) * .02;
-  game.playerInput(x, y, dir * (sw || md ? 1.7 : .7), sw, p);
-}
+const keysPlayer = p => game.keyInput(p, (k2.KeyD ? 1 : 0) - (k2.KeyA ? 1 : 0), k2.KeyW ? 1 : k2.KeyS ? -1 : 0, k2.KeyE || k2.KeyQ || k2.KeyF); // второй игрок: клавиатура
 function sim(dt) { // фиксированные шаги физики внутри кадра
   const play = mode === 'play'; if (play) { game.setMode(held.smash ? 'smash' : held.lob ? 'lob' : held.drop ? 'drop' : null); if (game.pl2) game.setMode(k2.KeyE ? 'smash' : k2.KeyQ ? 'lob' : k2.KeyF ? 'drop' : null, game.pl2); }
   acc += dt; const n = Math.floor(acc / DT); acc -= n * DT; const p = game.pl, k = Math.tan(cam.fov / 2) * (cam.eye[2] - 1.65) * .92, a = innerWidth / R3.split / innerHeight;
@@ -2014,17 +2161,27 @@ function sim(dt) { // фиксированные шаги физики внут�
   // вращение мяча
   const b = game.ball, w = Math.hypot(b.wx, b.wy, b.wz); if (w > .1 && n) { const an = w * dt, x = b.wx / w, y = b.wy / w, z = b.wz / w, c = Math.cos(an), s = Math.sin(an), t = 1 - c; const m = [t * x * x + c, t * x * y + s * z, t * x * z - s * y, t * x * y - s * z, t * y * y + c, t * y * z + s * x, t * x * z + s * y, t * y * z - s * x, t * z * z + c], o = rot, r = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[i * 3 + j] = m[j] * o[i * 3] + m[3 + j] * o[i * 3 + 1] + m[6 + j] * o[i * 3 + 2]; rot = r; }
   mouse.px = mouse.x; mouse.py = mouse.y;
-  if (link && link.open && play && (poseT += dt) > (link.relay ? 1 / 12 : 1 / 40)) { poseT = 0; const h = hands[0], f = a => a.map(v => +v.toFixed(3)); link.send('pose', { p: f(h.P), n: f(h.N), u: f(h.U), x: +p.x.toFixed(3), r: opt.racket }); }
+  if (link && link.open && play && (poseT += dt) > (link.relay ? 1 / 12 : 1 / 40)) { poseT = 0; const h = hands[0], f = a => a.map(v => +v.toFixed(3)); link.send('pose', { p: f(h.P), n: f(h.N), u: f(h.U), x: +p.x.toFixed(3), r: opt.racket, h: opt.hand, b: +h.sd.toFixed(2) }); }
 }
+const handOf = i => { const q = game.bots[i]; return q ? q.hand : i ? opt.hand2 : opt.hand; }; // 1 — правая, -1 — левая
 let acc = 0, T0 = 0, clock = 0;
 function botPose(b, dt) {
-  if (b.remote) { const f = 1 - Math.exp(-dt * (link && link.relay ? 13 : 28)); b.P = V.mix(b.P, b.gP, f); b.N = V.norm(V.mix(b.N, b.gN, f)); b.U = V.norm(V.mix(b.U, b.gU, f)); return { p: b.P, n: b.N, up: b.U }; }
-  const o = b.pose(game.time), f = b.gP ? 1 - Math.exp(-dt * 75) : 1; b.gP = b.gP ? V.mix(b.gP, o.p, f) : o.p; b.gN = b.gN ? V.norm(V.mix(b.gN, o.n, f)) : o.n; const [x, y, z] = b.gP, ov = sstep(HL + .07, HL + .01, Math.abs(z)) * sstep(HW + .07, HW + .01, Math.abs(x)), lo = ov * (1 - sstep(.14, .30, y - T)), up = V.norm([(x - b.bx) * 1.6, .35 - .30 * lo, -b.s * .35 * lo]);
-  return { p: [x, Math.max(y, lerp(y, T + .006 + .080 * Math.sqrt(1 - b.gN[1] * b.gN[1]), ov)), z], n: b.gN, up }; // над столом ракетка не проваливается в столешницу и ложится ручкой к себе
+  if (b.remote) { const f = 1 - Math.exp(-dt * (link && link.relay ? 13 : 28)); b.P = V.mix(b.P, b.gP, f); b.N = V.norm(V.mix(b.N, b.gN, f)); b.U = V.norm(V.mix(b.U, b.gU, f)); b.sd += (b.gS - b.sd) * f; return { p: b.P, n: b.N, up: b.U, sd: b.sd }; }
+  const o = b.pose(game.time), f = b.gP ? 1 - Math.exp(-dt * 75) : 1; b.gP = b.gP ? V.mix(b.gP, o.p, f) : o.p; b.gN = b.gN ? V.norm(V.mix(b.gN, o.n, f)) : o.n; const [x, y, z] = b.gP, ov = sstep(HL + .07, HL + .01, Math.abs(z)) * sstep(HW + .07, HW + .01, Math.abs(x)), lo = ov * (1 - sstep(.14, .30, y - T)), pen = b.P.pen, up = V.norm(pen ? [(x - b.bx) * .9 * lerp(1, 2, lo), -.42 * (1 - lo) - .05, -b.s * .30 * lo] : [(x - b.bx) * 1.6, .35 - .30 * lo, -b.s * .35 * lo]);
+  const sd = pen ? 1 : b.side; b.sd = b.sd === undefined ? sd : b.sd + (sd - b.sd) * (1 - Math.exp(-dt * 13)); // бьёт слева — перекладывает ракетку; хватом пером играют одной стороной
+  const q = [x, Math.max(y, lerp(y, T + .006 + .080 * Math.sqrt(1 - b.gN[1] * b.gN[1]), ov)), z]; { // замах и проводка не длиннее руки, а в момент касания ракетка точно у мяча
+    const e = clamp((b.bz - z) * b.s - .35, 0, 1), a = .24 + .55 * e, S = [b.bx + b.r * .235, .86 - .06 * e + .5 * Math.cos(a), b.bz - b.s * (.5 * Math.sin(a) - .05)], g = gripAxes(q, b.gN, up, (1 - b.sd) * Math.PI / 2, b.hand).at((pen ? PEN : GRIP).W), w = V.sub(b.hand < 0 ? mirX(g) : g, S), l = V.len(w), t = Math.min(b.hit ? Math.abs(game.time - b.hit.t) : 9, b.c ? Math.abs(b.c.t - game.time) : 9), k = Math.max(0, l - .57) / l * sstep(.01, .1, t);
+    q[0] -= w[0] * k; q[1] -= w[1] * k; q[2] -= w[2] * k; }
+  return { sd: b.sd, p: q, n: b.gN, up }; // над столом ракетка не проваливается в столешницу и ложится ручкой к себе
+}
+/* Левша: то же самое движение, посчитанное в зеркале */
+function handPose(p, h, b, dt, hand) {
+  if (hand > 0) return handMove(p, h, b, dt); const c = p.c, H = p.hit, turn = () => { h.P = mirX(h.P); h.N = mirX(h.N); h.U = mirX(h.U); };
+  turn(); handMove(Object.assign({}, p, { x: -p.x, mx: -p.mx, c: c && { t: c.t, x: -c.x, y: c.y, z: c.z }, hit: H && { t: H.t, p: mirX(H.p), n: mirX(H.n), W: mirX(H.W) } }), h, { x: -b.x, y: b.y, z: b.z, vy: b.vy }, dt); turn();
 }
 /* Ракетка живого игрока в его системе координат: притяжение к мячу, замах, проводка */
-function handPose(p, h, b, dt) {
-  const H = p.hit, t = H ? game.time - H.t : 9, c = p.c, ttc = c ? c.t - game.time : 9, md = p.mode, st = p.style, smh = st === 'смэш' || st === 'силовой удар', rad = p.kbd ? .3 : game.assist ? .2 : .125, srv = game.srv === p.s && (game.phase === 'ready' || game.phase === 'toss');
+function handMove(p, h, b, dt) {
+  const H = p.hit, t = H ? game.time - H.t : 9, c = p.c, ttc = c ? c.t - game.time : 9, md = p.mode, st = p.style, smh = st === 'смэш' || st === 'силовой удар', rad = game.zone(p), srv = game.srv === p.s && (game.phase === 'ready' || game.phase === 'toss');
   let q = [p.x, p.y, p.z], n0 = null; h.lt = srv && game.phase === 'ready' ? 0 : h.lt + dt;
   // форхенд или бэкхенд решает сторона мяча относительно корпуса; перед самым ударом хват уже не меняется
   if (srv || (md === 'smash' && ttc > .12)) h.side = 1; else if (ttc > .13 && t > .16) { const d = (c && ttc < .7 ? c.x : h.P[0]) - h.bx; if (d < -.10) h.side = -1; else if (d > .05) h.side = 1; }
@@ -2043,13 +2200,15 @@ function handPose(p, h, b, dt) {
   const u = over > .5 ? [sd * .8, .1, -.5] : under ? [sd * .85, -.42, -.2] : srv ? [-.55, .80, -.25] : V.mix([Math.sin(ro), Math.cos(ro), .12], [sd * .80, .60, 0], hit); // при ударе лезвие ложится вбок
   h.U = V.norm(V.mix(h.U, u, 1 - Math.exp(-dt * 14)));
 }
-/* Правая рука с ракеткой и, на своей подаче, левая с мячом */
-function drawHands(items, h, x0, band, hue) {
-  const rb = scn.racket(items, h.P, h.N, h.U, (1 - h.sd) * Math.PI / 2, hue); scn.hand(items, GRIP, scn.hd, rb, V.add(h.P, [lerp(-h.sd * .24, .20, h.sv), .22, .40]), [h.sd * .1, -1, .3], band);
-  if (h.lt > .7) return; const q = sstep(.08, .6, h.lt), y = V.norm([.45, 0, -.9]), z = V.norm([-.25 * q, 1, .2 * q]), x = V.norm(V.cross(y, z)), Y = V.cross(z, x), p = V.add([x0, .9255 + .05 * Math.sin(Math.PI * clamp(h.lt / .2, 0, 1)), 1.5], V.add(V.mul(Y, -.062), V.mul([-.34, -.50, .85], q)));
-  scn.hand(items, PALM, scn.lhd, { x, y: Y, z, M: M4.basis(x, Y, z, p), at: o => V.add(p, V.add(V.mul(x, o[0]), V.add(V.mul(Y, o[1]), V.mul(z, o[2])))) }, V.add(p, [-.22, .30, .42]), [-.3, -1, .2], band);
+/* Рука с ракеткой и, на своей подаче, вторая с мячом */
+function drawHands(items, h, x0, band, hue, hand) {
+  const lf = hand < 0, rb = scn.racket(items, h.P, h.N, h.U, (1 - h.sd) * Math.PI / 2, hue, hand), from = items.length; if (lf) x0 = -x0; scn.hand(items, GRIP, scn.hd, rb, V.add(rb.p, [lerp(-h.sd * .24, .20, h.sv), .22, .40]), [h.sd * .1, -1, .3], band);
+  if (h.lt > .7) { if (lf) scn.mirror(items, from); return; } const q = sstep(.08, .6, h.lt), y = V.norm([.45, 0, -.9]), z = V.norm([-.25 * q, 1, .2 * q]), x = V.norm(V.cross(y, z)), Y = V.cross(z, x), p = V.add([x0, .9255 + .05 * Math.sin(Math.PI * clamp(h.lt / .2, 0, 1)), 1.5], V.add(V.mul(Y, -.062), V.mul([-.34, -.50, .85], q)));
+  scn.hand(items, PALM, scn.lhd, { x, y: Y, z, M: M4.basis(x, Y, z, p), at: o => V.add(p, V.add(V.mul(x, o[0]), V.add(V.mul(Y, o[1]), V.mul(z, o[2])))) }, V.add(p, [-.22, .30, .42]), [-.3, -1, .2], band); if (lf) scn.mirror(items, from);
 }
 function ring(flat, x, y, z, r0, w, col, a, floor) { for (let i = 0; i < 40; i++) { const A = i / 40 * 6.2832, B = (i + 1) / 40 * 6.2832, q = (an, r) => { const c = Math.cos(an) * r, s = Math.sin(an) * r; flat.push(x + c, floor ? y : y + s, floor ? z + s : z, ...col, a); }; q(A, r0); q(B, r0); q(B, r0 + w); q(A, r0); q(B, r0 + w); q(A, r0 + w); } }
+/* рука, которая стучит мячом о стол, толкает его вниз */
+const tapDip = () => { const t = game.pt - .5, n = Math.floor(t / KNOCK); return t > 0 && n < game.taps ? .032 * Math.sin(Math.PI * Math.min(1, (t - n * KNOCK) / .2)) : 0; };
 /* Вид игрока k. Второй игрок видит мир, повёрнутый на 180°, поэтому сцена для обоих одна и та же */
 function drawView(k, dt) {
   const F = k ? a => [-a[0], a[1], -a[2]] : a => a, menu = mode === 'menu', C = cams[k], b = game.ball, items = scn.st.slice(), flat = [], bp = F(V.add([b.x, b.y, b.z], vis)), wait = game.phase === 'ready' || game.phase === 'toss';
@@ -2062,12 +2221,13 @@ function drawView(k, dt) {
   }
   fov = 2 * Math.atan(lerp(Math.tan(fov / 2) * wide, (menu ? .37 : .33) / asp, tall)); const e = C.init ? Math.min(1, dt * 5) : 1; C.init = 1; C.eye = V.mix(C.eye, eye, e); C.at = V.mix(C.at, at, e); C.fov = lerp(C.fov, fov, e);
   scn.time = clock; scn.bx = bp[0]; scn.by = bp[1]; scn.bz = bp[2]; look = V.mix(look, bp, 1 - Math.exp(-dt * 7)); // зал следит за мячом с запозданием
-  const mood = s => game.phase === 'dead' || game.phase === 'over' ? game.won ? game.won === s ? 1 : 2 : 0 : 0, hold = s => wait && game.srv === s ? F([game.toX, game.phase === 'ready' ? .96 : .90, s * 1.5]) : null, or = [.95, .24, .04], bl = [.04, .32, .85];
-  if (duo()) { const o = hands[1 - k], f = a => [-a[0], a[1], -a[2]], P = f(o.P), rb = scn.racket(items, P, f(o.N), f(o.U), 0, game.hum[1 - k].rk.hue); scn.robot(items, -1, P, rb, hold(k ? 1 : -1), dt, k ? bl : or, k ? 2 : 1, null, mood(k ? 1 : -1)); }
-  else for (const q of game.bots) if (q) { const o = botPose(q, dt), rb = scn.racket(items, o.p, o.n, o.up, 0, menu && q.s > 0 ? RACKETS[opt.racket].hue : q.hue); scn.robot(items, q.s, o.p, rb, hold(q.s), dt, q.s < 0 && q.P && q.P.accent || (q.s < 0 ? or : bl), idx(q.s), q.remote ? null : q, mood(q.s)); }
+  const mood = s => game.phase === 'dead' || game.phase === 'over' ? game.won ? game.won === s ? 1 : 2 : 0 : 0, hold = s => wait && game.srv === s ? F([game.toX, game.phase === 'ready' ? .96 + (.05 - tapDip()) * game.palm : .90, s * (1.5 - .29 * (game.phase === 'ready' ? game.palm : 0))]) : null, or = [.95, .24, .04], bl = [.04, .32, .85];
+  if (duo()) { const o = hands[1 - k], f = a => [-a[0], a[1], -a[2]], P = f(o.P), hand = handOf(1 - k), rb = scn.racket(items, P, f(o.N), f(o.U), (1 - o.sd) * Math.PI / 2, game.hum[1 - k].rk.hue, hand); scn.robot(items, -1, P, rb, hold(k ? 1 : -1), dt, k ? bl : or, k ? 2 : 1, null, mood(k ? 1 : -1), { hand, sd: o.sd }); }
+  else for (const q of game.bots) if (q) { const o = botPose(q, dt), rb = scn.racket(items, o.p, o.n, o.up, (1 - o.sd) * Math.PI / 2, menu && q.s > 0 ? RACKETS[opt.racket].hue : q.hue, q.hand); scn.robot(items, q.s, o.p, rb, hold(q.s), dt, q.s < 0 && q.P && q.P.accent || (q.s < 0 ? or : bl), idx(q.s), q.remote ? null : q, mood(q.s), { hand: q.hand, sd: o.sd, pen: q.P && q.P.pen, palm: q.s === game.srv && game.phase === 'ready' ? game.palm : 0 }); }
   if (!menu) {
-    const p = game.hum[k]; drawHands(items, h, game.toX * (k ? -1 : 1), duo() && !k ? [.02, .20, .62] : [.80, .19, .03], p.rk.hue);
+    const p = game.hum[k]; drawHands(items, h, game.toX * (k ? -1 : 1), duo() && !k ? [.02, .20, .62] : [.80, .19, .03], p.rk.hue, handOf(k));
     if ((opt.assist || p.kbd) && p.c) { const t = p.c.t - game.time; if (t > -.05) ring(flat, p.c.x, p.c.y, p.c.z, .05 + clamp(t, 0, .7) * .16, .005, [1, .78, .45], clamp((.75 - t) * 2.2, 0, .55)); }
+    if (game.drill === 3) { const q = game.bots[1]; ring(flat, game.last > 0 && q.jam < 9 ? q.jam : q.elbow, 1.02, -1.74, .165, .035, [.45, .95, .6], .55); } // цель — локоть робота
     if (game.train) for (const m of marks) ring(flat, m[0], T + .002, m[1], .03, .012, [1, .62, .3], clamp(m[2], 0, 1) * .8, true);
   }
   if (conf.length) confDraw(flat, F);
@@ -2080,7 +2240,7 @@ function drawView(k, dt) {
    Мяч пишется каждые 4 мс и ещё раз точно в каждом касании, ракетки — раз в кадр. Буферы заведены заранее и ходят по кругу,
    поэтому память не растёт, а мусора в игре почти нет. Плёнок две: текущий розыгрыш и лучший за матч.
    Время у плёнки своё: удар соперника по сети приходит с опозданием, и последние миллисекунды приходится переписать. */
-const BN = 2400, BW = 11, PN = 1200, PW = 12; // мяч: время, место, вращение, прогиб сетки; ракетка: время, место, нормаль, верх, корпус x и z
+const BN = 2400, BW = 11, PN = 1200, PW = 13; // мяч: время, место, вращение, прогиб сетки; ракетка: время, место, нормаль, верх, корпус x и z, форхенд или бэкхенд
 const SHOT = { 'боковое': 'боковой', smash: 'смэш', lob: 'свеча', drop: 'укороченный', 'свеча снизу': 'свеча' };
 class Reel {
   constructor(net) { this.net = net; this.late = 0; this.cur = Reel.blank(); this.best = Reel.blank(); }
@@ -2099,9 +2259,9 @@ class Reel {
     B[i] = c.now; B[i + 1] = b.x; B[i + 2] = b.y; B[i + 3] = b.z; B[i + 4] = b.wx; B[i + 5] = b.wy; B[i + 6] = b.wz; B[i + 7] = n[0]; B[i + 8] = n[1]; B[i + 9] = n[2]; B[i + 10] = n[3];
   }
   /* i — чья ракетка: 0 ближний игрок, 1 соперник; late — на сколько поза опоздала по сети */
-  pose(i, P, N, U, bx = 0, bz = 0, late = 0) {
+  pose(i, P, N, U, sd = 1, bx = 0, bz = 0, late = 0) {
     const c = this.cur, A = c.p[i], t = c.now - late; if (!c.n || t < 0 || (c.m[i] && t < A[(c.m[i] - 1) % PN * PW] + .005)) return; const k = c.m[i]++ % PN * PW;
-    A[k] = t; for (let j = 0; j < 3; j++) { A[k + 1 + j] = P[j]; A[k + 4 + j] = N[j]; A[k + 7 + j] = U[j]; } A[k + 10] = bx; A[k + 11] = bz;
+    A[k] = t; for (let j = 0; j < 3; j++) { A[k + 1 + j] = P[j]; A[k + 4 + j] = N[j]; A[k + 7 + j] = U[j]; } A[k + 10] = bx; A[k + 11] = bz; A[k + 12] = sd;
   }
   on(e, d, m) {
     const c = this.cur;
@@ -2139,7 +2299,7 @@ class Reel {
   static hand(c, i, t, fix = true) {
     const A = c.p[i], n = c.m[i], lo = Math.max(0, n - PN); if (!n) return null; const a = Reel.find(A, PW, PN, lo, n, t), q = [-1, 0, 1, 2].map(k => clamp(a + k, lo, n - 1) % PN * PW), h = A[q[2]] - A[q[1]], f = h > 1e-6 ? clamp((t - A[q[1]]) / h, 0, 1) : 0, g = f * f, w = g * f, o = [];
     for (let k = 1; k < PW; k++) { const v = q.map(e => A[e + k]), m1 = (v[2] - v[0]) / (A[q[2]] - A[q[0]] || 1) * h, m2 = (v[3] - v[1]) / (A[q[3]] - A[q[1]] || 1) * h; o.push((2 * w - 3 * g + 1) * v[1] + (w - 2 * g + f) * m1 + (3 * g - 2 * w) * v[2] + (w - g) * m2); }
-    const un = k => { const l = 1 / (Math.hypot(o[k], o[k + 1], o[k + 2]) || 1); return [o[k] * l, o[k + 1] * l, o[k + 2] * l]; }, r = { p: o.slice(0, 3), n: un(3), u: un(6), bx: o[9], bz: o[10] };
+    const un = k => { const l = 1 / (Math.hypot(o[k], o[k + 1], o[k + 2]) || 1); return [o[k] * l, o[k + 1] * l, o[k + 2] * l]; }, r = { p: o.slice(0, 3), n: un(3), u: un(6), bx: o[9], bz: o[10], sd: clamp(o[11], -1, 1) };
     if (fix) for (const e of c.ev) if (e.k === 'hit' && idx(e.s) === i && Math.abs(t - e.t) < .2) {
       const x = t - e.t, k = x < 0 ? sstep(-.13, -.02, x) : 1 - sstep(.03, .2, x); if (!e.d) { const H = Reel.hand(c, i, e.t, false); e.n = e.n || H.n; e.p = e.p || Reel.ball(c, e.t).p.map((v, j) => v - e.n[j] * FACE); e.d = e.p.map((v, j) => v - H.p[j]); }
       r.p = r.p.map((v, j) => v + e.d[j] * k); const m = mix3(r.n, e.n, k), l = 1 / (Math.hypot(...m) || 1); r.n = m.map(v => v * l);
@@ -2165,18 +2325,18 @@ class Reel {
 const tape = new Reel(net), spun = a => [-a[0], a[1], -a[2]]; let film = null, due = false, since = 0, mute = 0, spots = [];
 /* ракетки и корпуса пишем такими, какими их только что нарисовали */
 function tapePose() {
-  const h = hands[0]; tape.pose(0, h.P, h.N, h.U); if (game.pl2) { const o = hands[1]; tape.pose(1, spun(o.P), spun(o.N), spun(o.U)); return; }
-  const q = game.bots[1], o = botPose(q, 0); if (q.remote) tape.pose(1, o.p, o.n, o.up, 0, 0, link ? link.rtt / 2 + .03 : 0); else tape.pose(1, o.p, o.n, o.up, q.bx, q.bz);
+  const h = hands[0]; tape.pose(0, h.P, h.N, h.U, h.sd); if (game.pl2) { const o = hands[1]; tape.pose(1, spun(o.P), spun(o.N), spun(o.U), o.sd); return; }
+  const q = game.bots[1], o = botPose(q, 0); if (q.remote) tape.pose(1, o.p, o.n, o.up, o.sd, 0, 0, link ? link.rtt / 2 + .03 : 0); else tape.pose(1, o.p, o.n, o.up, o.sd, q.bx, q.bz);
 }
-/* Где правое плечо робота при таком корпусе и такой ракетке: повторяет Scene.robot */
-const shoulder = (p, x, z, s) => { const r = clamp(z * s - p[2] * s - .35, 0, 1), l = .24 + r * .55, w = -.25 + clamp((p[0] - x) * s, -.3, .7) * .45, u = V.norm([(p[0] - x) * .16, Math.cos(l), -s * Math.sin(l)]), a = V.norm(V.cross(u, [Math.sin(w) * s, 0, -s * Math.cos(w)])); return V.add([x, .86 - r * .06, z], V.add(V.mul(u, .5), V.mul(a, a[0] * s > 0 ? .245 : -.245))); };
+/* Где плечо робота при таком корпусе и такой ракетке: повторяет Scene.robot */
+const shoulder = (p, x, z, s, hand = 1) => { if (hand < 0) return mirX(shoulder(mirX(p), -x, z, s)); const r = clamp(z * s - p[2] * s - .35, 0, 1), l = .24 + r * .55, w = -.25 + clamp((p[0] - x) * s, -.3, .7) * .45, u = V.norm([(p[0] - x) * .16, Math.cos(l), -s * Math.sin(l)]), a = V.norm(V.cross(u, [Math.sin(w) * s, 0, -s * Math.cos(w)])); return V.add([x, .86 - r * .06, z], V.add(V.mul(u, .5), V.mul(a, a[0] * s > 0 ? .245 : -.245))); };
 /* Дорожка корпуса. Вся плёнка известна, поэтому живой игрок идёт за ракеткой плавно и чуть опережает её, как человек, а робот — как в матче.
    Потом корпус подвигаем к ракетке там, где рука не достаёт: в замедлении видно, если она растянулась */
 function filmBody(c, i, a, z, bot) {
-  const s = i ? -1 : 1, G = 1 / 60, n = Math.max(2, Math.ceil((z - a) / G) + 1), at = k => clamp(k, 0, n - 1), H = [], soft = (A, r) => A.map((_, k) => { let w = 0, x = 0, y = 0; for (let j = -3 * r; j <= 3 * r; j++) { const q = A[at(k + j)], g = Math.exp(-j * j / (2 * r * r)); w += g; x += q[0] * g; y += q[1] * g; } return [x / w, y / w]; });
-  for (let k = 0; k < n; k++) { const h = Reel.hand(c, i, a + k * G), x = V.norm(V.cross(h.u, h.n)), y = V.cross(h.n, x), W = GRIP.W; H.push({ p: h.p, w: V.add(h.p, V.add(V.mul(x, W[0]), V.add(V.mul(y, W[1]), V.mul(h.n, W[2])))), b: [h.bx, h.bz] }); }
-  let B = bot ? H.map(h => h.b) : soft(H.map(h => [h.p[0] - s * .36, s * Math.max(1.66, h.p[2] * s + .42)]), 8);
-  for (let m = 0; m < 6; m++) { const D = soft(B.map((b, k) => { const h = H[k], d = V.sub(h.w, shoulder(h.p, b[0], b[1], s)), l = Math.hypot(d[0], d[2]), q = Math.max(0, l - Math.sqrt(Math.max(.02, .3 - d[1] * d[1]))); return [d[0] / (l || 1) * q, d[2] / (l || 1) * q]; }), 4); B = B.map((b, k) => [b[0] + D[k][0] * 1.6, s * Math.max(1.6, (b[1] + D[k][1] * 1.6) * s)]); }
+  const hand = handOf(i), J = bot && game.bots[i].P.pen ? PEN : GRIP, s = i ? -1 : 1, G = 1 / 60, n = Math.max(2, Math.ceil((z - a) / G) + 1), at = k => clamp(k, 0, n - 1), H = [], soft = (A, r) => A.map((_, k) => { let w = 0, x = 0, y = 0; for (let j = -3 * r; j <= 3 * r; j++) { const q = A[at(k + j)], g = Math.exp(-j * j / (2 * r * r)); w += g; x += q[0] * g; y += q[1] * g; } return [x / w, y / w]; });
+  for (let k = 0; k < n; k++) { const h = Reel.hand(c, i, a + k * G), w = gripAxes(h.p, h.n, h.u, (1 - h.sd) * Math.PI / 2, hand).at(J.W); H.push({ p: h.p, w: hand < 0 ? mirX(w) : w, b: [h.bx, h.bz], o: s * hand * lerp(-.2, .36, (h.sd + 1) / 2) }); }
+  let B = bot ? H.map(h => h.b) : soft(H.map(h => [h.p[0] - h.o, s * Math.max(1.66, h.p[2] * s + .42)]), 8);
+  for (let m = 0; m < 6; m++) { const D = soft(B.map((b, k) => { const h = H[k], d = V.sub(h.w, shoulder(h.p, b[0], b[1], s, hand)), l = Math.hypot(d[0], d[2]), q = Math.max(0, l - Math.sqrt(Math.max(.02, .3 - d[1] * d[1]))); return [d[0] / (l || 1) * q, d[2] / (l || 1) * q]; }), 4); B = B.map((b, k) => [b[0] + D[k][0] * 1.6, s * Math.max(1.6, (b[1] + D[k][1] * 1.6) * s)]); }
   return t => { const e = clamp((t - a) / G, 0, n - 1.001), k = Math.floor(e); return [lerp(B[k][0], B[k + 1][0], e - k), lerp(B[k][1], B[k + 1][1], e - k)]; };
 }
 /* Точки съёмки: имя, где бьющий (1 у камеры, -1 напротив), место, высота и ширина кадра на лежачем экране, то же на стоячем (вбок — от ближнего робота,
@@ -2238,8 +2398,8 @@ function filmStop() {
 function filmBots(f, t, d, items) {
   const { c } = f, K = f.view.k, F = K ? spun : a => a, b = F(Reel.ball(c, t).p), keep = [scn.feet, scn.body]; scn.feet = f.feet; scn.body = f.body; scn.time = t; [scn.bx, scn.by, scn.bz] = b;
   for (const i of [0, 1]) {
-    const s = i ? -1 : 1, q = game.bots[i], h = Reel.hand(c, i, t), P = F(h.p), [bx, bz] = f.trk[i](t), rb = scn.racket(items, P, F(h.n), F(h.u), 0, (q || game.hum[i].rk).hue), o = F([bx, 0, bz]), hold = f.first.serve && f.first.s === s && t < f.first.t ? F([f.x0, .90, s * 1.5]) : null;
-    scn.robot(items, K ? -s : s, P, rb, hold, d, i ? q && q.P && q.P.accent || [.95, .24, .04] : [.04, .32, .85], i, { bx: o[0], bz: o[2], P: q && q.P }, t > c.end + .1 ? (c.won === s ? 1 : 2) : 0);
+    const s = i ? -1 : 1, q = game.bots[i], h = Reel.hand(c, i, t), P = F(h.p), [bx, bz] = f.trk[i](t), hand = handOf(i), rb = scn.racket(items, P, F(h.n), F(h.u), (1 - h.sd) * Math.PI / 2, (q || game.hum[i].rk).hue, hand), o = F([bx, 0, bz]), hold = f.first.serve && f.first.s === s && t < f.first.t ? F([f.x0, .90, s * 1.5]) : null;
+    scn.robot(items, K ? -s : s, P, rb, hold, d, i ? q && q.P && q.P.accent || [.95, .24, .04] : [.04, .32, .85], i, { bx: o[0], bz: o[2], P: q && q.P }, t > c.end + .1 ? (c.won === s ? 1 : 2) : 0, { hand, sd: h.sd, pen: q && q.P && q.P.pen });
   }
   [scn.feet, scn.body] = keep; return b;
 }
@@ -2289,7 +2449,7 @@ for (const k of ['pointerdown', 'mousedown', 'click', 'keydown']) addEventListen
 }, true);
 function frame(dt) {
   clock += dt; dim += (dimT - dim) * Math.min(1, dt * 6); cheer *= Math.exp(-dt * .9); confStep(dt); const b = game.ball;
-  if (mode === 'play') { handPose(game.pl, hands[0], b, dt); if (game.pl2) handPose(game.pl2, hands[1], flip(copyBall(b)), dt); for (const m of marks) m[2] -= dt; }
+  if (mode === 'play') { handPose(game.pl, hands[0], b, dt, opt.hand); if (game.pl2) handPose(game.pl2, hands[1], flip(copyBall(b)), dt, opt.hand2); for (const m of marks) m[2] -= dt; }
   for (let k = 0; k < R3.split; k++) drawView(k, dt); if (mode === 'play' && !game.train) tapePose();
   if (link && link.open && mode === 'play') { const s = performance.now() - link.lastIn, q = s > 3000 && !paused; $('lag').textContent = q ? 'друг не отвечает ' + Math.round(s / 1000) + ' с' : 'задержка ' + Math.round(link.rtt * 1000) + ' мс' + (link.relay ? ', через сервер' : ''); if (q && !(msgT > 0)) msg('Связь прервалась', 'Жду друга…', 1); }
   if (msgT > 0 && (msgT -= dt) <= 0) $('msg').className = ''; if (statT > 0 && (statT -= dt) <= 0) $('stat').classList.remove('show'); if (statT2 > 0 && (statT2 -= dt) <= 0) $('stat2').classList.remove('show');
@@ -2318,19 +2478,20 @@ function loop(t) {
 /* ---------- Ввод и меню ---------- */
 function modeUI() {
   const keys = !matchMedia('(any-pointer: coarse)').matches || matchMedia('(any-pointer: fine)').matches; document.querySelector('[data-o=play] [value="2"]').hidden = !keys; if (!keys && opt.play === 2) opt.play = 0;
-  const m = opt.play; $('rLevel').hidden = m !== 0; $('rTour').hidden = m !== 4; $('rNeed').hidden = m === 1 || m === 4; $('keys').hidden = m === 2 || touch; $('keysT').hidden = m === 2 || !touch; $('keys2').hidden = m !== 2; $('join').hidden = m !== 3; $('go').textContent = m === 3 ? 'Позвать друга' : 'Играть';
-  $('ladder').textContent = ''; TOUR.forEach((t, i) => { const b = document.createElement('button'); b.textContent = (i < rec.tour ? '✓ ' : '') + t.name; b.disabled = i > rec.tour; b.setAttribute('aria-pressed', String(i === opt.tour)); b.onclick = () => { opt.tour = i; save(); modeUI(); }; $('ladder').append(b); });
-  $('rkT').textContent = RACKETS[opt.racket].about; $('rRk2').hidden = m !== 2; $('rkL').textContent = m === 2 ? 'Ракетка игрока 1' : 'Ракетка';
-  const fresh = !rec.tech && !rec.tour && !rec.w.concat(rec.l).some(v => v), t = TOUR[opt.tour];
-  $('modeT').textContent = [fresh ? 'Первый раз здесь? Начните с тренировки: она покажет все удары.' : '', 'Робот подаёт без остановки, счёт не идёт. Освойте семь приёмов, на столе видно, куда попал мяч.', 'Экран делится пополам: первый играет мышью, второй на клавиатуре.', 'Отправьте другу ссылку: он откроет её и сразу попадёт в матч. Число побед выбираете вы.', `${t.about} Матч до ${opt.tour === TOUR.length - 1 ? 3 : 2} побед.`][m] || '';
+  const m = opt.play; $('rLevel').hidden = m !== 0; $('rTour').hidden = m !== 4; $('rDrill').hidden = m !== 1; document.querySelectorAll('[data-o=drill] button').forEach((b, i) => { if (i) b.textContent = (rec.drill >> i & 1 ? '✓ ' : '') + DRILL[i][0]; }); $('rNeed').hidden = m === 1 || m === 4; $('keys').hidden = m === 2 || touch; $('keysT').hidden = m === 2 || !touch; $('keys2').hidden = m !== 2; $('join').hidden = m !== 3; $('go').textContent = m === 3 ? 'Позвать друга' : 'Играть';
+  $('ladder').textContent = ''; TOUR.forEach((t, i) => { const b = document.createElement('button'); b.textContent = (beaten(i) ? '✓ ' : '') + t.name; b.disabled = i > reach(); b.setAttribute('aria-pressed', String(i === opt.foe)); b.onclick = () => { opt.foe = i; save(); modeUI(); }; $('ladder').append(b); });
+  $('rkT').textContent = RACKETS[opt.racket].about; $('rRk2').hidden = m !== 2; $('rkL').textContent = m === 2 ? 'Ракетка игрока 1' : 'Ракетка'; $('rHand2').hidden = m !== 2; $('haL').textContent = m === 2 ? 'Рука игрока 1' : 'Рука'; document.body.classList.toggle('lefty', opt.hand < 0);
+  const fresh = !rec.tech && !rec.beat.length && !rec.drill && !rec.w.concat(rec.l).some(v => v), t = TOUR[opt.foe];
+  $('modeT').textContent = [fresh ? 'Первый раз здесь? Начните с тренировки: она покажет все удары.' : '', opt.drill ? DRILL[opt.drill][1] + `. Нужно ${GOOD} раз.` : 'Робот подаёт без остановки, счёт не идёт. Освойте семь приёмов, на столе видно, куда попал мяч.', 'Экран делится пополам: первый играет мышью, второй на клавиатуре.', 'Отправьте другу ссылку: он откроет её и сразу попадёт в матч. Число побед выбираете вы.', `${t.about} Матч до ${opt.foe === TOUR.length - 1 ? 3 : 2} побед.`][m] || '';
+  if (mode === 'menu' && game && game.o.bot !== rival()) stage();
 }
 function bind() {
   let ptr = null; // палец, который ведёт ракетку; остальные нажимают кнопки
-  const setTouch = v => { if (touch !== v) { touch = v; modeUI(); if (game.train) techList(); } document.body.classList.toggle('touch', touch); };
+  const setTouch = v => { if (touch !== v) { touch = v; modeUI(); if (game.train && !game.drill) techList(); } document.body.classList.toggle('touch', touch); };
   const mv = e => { const tc = e.pointerType === 'touch'; if (tc && e.pointerId !== ptr) return; const x = clamp(e.clientX / (innerWidth / R3.split) * 2 - 1, -1.2, 1.2), y = 1 - (e.clientY - (tc ? 60 : 0)) / innerHeight * 2; // ракетка видна над пальцем
     if (!mouse.seen) { mouse.px = x; mouse.py = y; mouse.seen = true; } mouse.x = x; mouse.y = y; };
   addEventListener('pointermove', mv);
-  const act = (s = 1) => { if (mode !== 'play' || paused) return true; if (game.phase === 'ready' && game.srv === s) { game.toss(); return true; } if (game.phase === 'toss' && game.srv === s) return game.hum[idx(s)].auto = true; return false; };
+  const act = (s = 1) => { if (mode !== 'play' || paused) return true; if (game.phase === 'ready' && game.srv === s) { game.toss(); return true; } if (game.phase === 'toss' && game.srv === s) return game.hum[idx(s)].auto = true; game.hurry(); return false; };
   addEventListener('blur', free);
   $('cv').addEventListener('touchstart', e => { if (mode === 'play') e.preventDefault(); }, { passive: false }); // иначе Safari у левого края листает назад
   $('cv').addEventListener('pointerdown', e => {
