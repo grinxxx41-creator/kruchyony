@@ -593,6 +593,7 @@ class Bot {
 }
 
 /* ---------- Матч и правила ---------- */
+const nums = (a, n, lim) => Array.isArray(a) && a.length === n && a.every(v => typeof v === 'number' && Math.abs(v) < lim); // n чисел меньше lim
 const idx = s => s > 0 ? 0 : 1;
 /* Второй игрок считается в своей системе координат: мир, повёрнутый на 180° */
 const flip = b => { b.x = -b.x; b.z = -b.z; b.vx = -b.vx; b.vz = -b.vz; b.wx = -b.wx; b.wz = -b.wz; b.ns = -b.ns; b.cz = -b.cz; return b; };
@@ -609,7 +610,7 @@ class Match {
     this.net = o.net || null; this.train = !!o.train;
     this.bots = [this.demo ? new Bot(1, o.level) : null, o.duo ? null : this.net ? new Remote() : new Bot(-1, o.bot || o.level)];
     this.pts = [0, 0]; this.games = [0, 0]; this.history = [];
-    this.firstServer = o.first || (Math.random() < 0.5 ? 1 : -1);
+    this.firstServer = o.first || (Math.random() < 0.5 ? 1 : -1); this.seq = 0; this.said = this.pend = null;
     this.stats = { longest: 0, fastest: 0, streak: 0, best: 0, win: [0, 0], err: [0, 0], srvN: [0, 0], srvW: [0, 0] }; this.feeds = 0;
     this.pl = newHuman(1); this.pl2 = o.duo ? newHuman(-1) : null; if (this.pl2) this.pl2.kbd = true; this.hum = [this.demo ? null : this.pl, this.pl2];
     this.assist = o.assist === undefined ? 1 : o.assist; this.pl.rk = RACKETS[o.racket || 0]; if (this.pl2) this.pl2.rk = RACKETS[o.racket2 || 0];
@@ -622,7 +623,7 @@ class Match {
     return k % 2 ? -this.firstServer : this.firstServer;
   }
   newPoint() {
-    this.phase = 'ready'; this.pt = 0; this.feeds++; this.srv = this.server; this.hits = 0; this.last = 0; this.let = false;
+    this.phase = 'ready'; this.pt = 0; this.pend = null; this.feeds++; this.srv = this.server; this.hits = 0; this.last = 0; this.let = false;
     for (const p of this.hum) if (p) { p.c = null; p.zt = 1.65; p.auto = false; }
     this.toX = this.hum[idx(this.srv)] ? 0.15 : this.net ? 0 : rnd(-0.35, 0.35);
     for (const b of this.bots) if (b) { b.reset(); b.kept = false; b.W = null; if (b.s === this.srv) { b.hx = this.toX + b.s * 0.24; b.hz = b.s * 1.62; } }
@@ -635,12 +636,10 @@ class Match {
   }
   toss() {
     if (this.phase !== 'ready' || this.pt < 0.25) return false;
-    this.phase = 'toss'; this.pt = 0; this.ball.vy = 2.65; for (const p of this.hum) if (p) p.auto = false; if (this.net && this.srv > 0) this.net.send('toss', { x: this.toX }); this.on('toss', {}); return true;
+    this.phase = 'toss'; this.pt = 0; this.ball.vy = 2.65; for (const p of this.hum) if (p) p.auto = false; if (this.net && this.srv > 0) this.tell('toss', { x: this.toX }); this.on('toss', {}); return true;
   }
-  /* по сети исход розыгрыша решает тот, к кому летит мяч: он видит его без задержки */
   award(side, why, fromNet) {
-    if (this.phase === 'dead' || this.phase === 'over') return;
-    if (this.net && !fromNet) { if (this.last > 0) return; this.net.send('point', { w: side, why }); }
+    if (this.phase === 'dead' || this.phase === 'over' || !this.decide('point', side, why, fromNet)) return;
     this.won = side;
     if (this.train) { this.phase = 'dead'; this.pt = 0.5; this.next = 'point'; if (side < 0) this.stats.streak = 0; this.stats.longest = Math.max(this.stats.longest, this.hits); this.on('point', { side, why, hits: this.hits }); return; }
     this.phase = 'dead'; this.pt = 0; this.next = 'point';
@@ -656,19 +655,40 @@ class Match {
     }
     this.on('point', { side, why, gameWon, matchWon, hits: this.hits });
   }
-  replay(why, fromNet) { if (this.net && !fromNet) { if (this.last > 0) return; this.net.send('let', {}); } this.won = 0; this.phase = 'dead'; this.pt = 0.4; this.next = 'let'; this.on('let', { why }); }
+  replay(why, fromNet) { if (!this.decide('let', 0, why, fromNet)) return; this.won = 0; this.phase = 'dead'; this.pt = 0.4; this.next = 'let'; this.on('let', { why }); }
   nextGame() { this.pts = [0, 0]; this.firstServer = -this.firstServer; this.newPoint(); }
   struck(s, serve, style) {
-    const b = this.ball; b.ns = b.nc = 0;
+    const b = this.ball; b.ns = b.nc = 0; this.pend = null;
     this.last = s; this.isServe = !!serve; this.own = 0; this.opp = 0; this.netT = false; this.hits++; this.quiet = 0; this.phase = 'rally';
     const sp = Math.hypot(b.vx, b.vy, b.vz), w = Math.hypot(b.wx, b.wy, b.wz);
-    if (this.net && s > 0) this.net.send('hit', { b: [b.x, b.y, b.z, b.vx, b.vy, b.vz, b.wx, b.wy, b.wz], serve: !!serve, style: style || '' });
+    if (this.net && s > 0) this.tell('hit', { b: [b.x, b.y, b.z, b.vx, b.vy, b.vz, b.wx, b.wy, b.wz], serve: !!serve, style: style || '' });
     this.stats.fastest = Math.max(this.stats.fastest, s > 0 ? sp : 0);
     const top = b.wx * Math.sign(b.vz), side = Math.hypot(b.wy, b.wz * 0);
     const kind = style ? style : w < 60 ? 'накат' : Math.abs(top) >= side ? (top > 0 ? 'топспин' : 'подрезка') : 'боковое';
     this.on('hit', { s, serve, speed: sp * 3.6, rpm: w * 9.549, kind });
     const r = this.bots[idx(-s)]; if (r) r.see(true);
     for (const q of this.hum) if (q) this.replan(q);
+  }
+  /* Игра по сети. Исход розыгрыша решает тот, к кому летит мяч: он видит его без задержки. Второй молчит и ждёт.
+     s — номер розыгрыша, h — сколько в нём было ударов. Если решения нет две секунды, спрашиваем друга:
+     либо он решил и ответ потерялся, либо до него не дошёл наш удар. У кого ударов больше, тот видел розыгрыш до конца, и верим ему */
+  tell(k, o) { this.net.send(k, Object.assign({ s: this.seq }, o)); }
+  decide(k, w, why, fromNet) {
+    if (!this.net) return true;
+    if (!fromNet) { if (this.last > 0) { this.pend = this.pend || { t: this.time, d: k, w, why }; return false; } this.tell(k, { w, why }); }
+    this.said = { s: this.seq, w, why, k }; this.seq++; this.pend = null; return true;
+  }
+  fromNet(k, m, lat) {
+    const why = String(m.why || '').slice(0, 60), q = this.said;
+    if (m.s < this.seq) { if (k === 'ask' && q && q.s === m.s) this.net.send(q.k, q); return; } // друг ещё в прошлом розыгрыше: напоминаем, чем он кончился
+    if (m.s > this.seq) return this.tell('ask', { h: -1 }); // отстали мы сами
+    if (k === 'toss') { if (Number.isFinite(m.x)) this.netToss(m.x); }
+    else if (k === 'hit') { if (nums(m.b, 9, 5000)) this.netHit(m.b, !!m.serve, '', lat); } // вращение бывает и 800 рад/с
+    else if (k === 'let') this.replay(why, true);
+    else if (k === 'point') { if (Math.abs(m.w) === 1) this.award(-m.w, why, true); }
+    else if (k === 'ask' && m.h > this.hits && this.phase !== 'dead' && this.phase !== 'over') {
+      if (m.d === 'let') { this.tell('let', { why }); this.replay(why, true); } else if (Math.abs(m.w) === 1) { this.tell('point', { w: -m.w, why }); this.award(-m.w, why, true); }
+    }
   }
   /* удар и подброс, пришедшие по сети; lat — задержка, на неё мяч «догоняет» время */
   netReady() { if (this.phase === 'over' || (this.phase === 'dead' && (this.next === 'game' || this.next === 'match'))) return false; if (this.phase === 'dead') this.newPoint(); return true; }
@@ -784,6 +804,7 @@ class Match {
       }
       if (this.phase === 'rally') {
         this.quiet += dt; if (this.quiet > 3) this.out();
+        const w = this.pend; if (w && this.time - w.t > 2) { w.t = this.time; this.tell('ask', { h: this.hits, d: w.d, w: w.w, why: w.why }); }
         const r = -this.last, bot = this.bots[idx(r)];
         if (this.phase === 'rally' && this.opp === 1) { if (bot) { if (bot.tryHit(b, this.time)) this.struck(r, false); } else this.playerTryHit(this.hum[idx(r)]); }
       }
@@ -1621,21 +1642,34 @@ class Room {
 }
 
 /* Запасной путь, если сети не пускают прямое соединение: игра идёт через те же почтовые серверы, в шифре.
-   Снаружи ведёт себя как Link. Важные события пронумерованы: они приходят с нескольких серверов сразу и не всегда по порядку. */
+   Снаружи ведёт себя как Link. Важные события пронумерованы: они приходят с нескольких серверов сразу, не всегда по порядку и могут потеряться.
+   Поэтому последние события храним, а в ping кладём номер последнего: чего не хватает, друг просит прислать ещё раз. */
 class Relay {
   constructor(room, to, id, onOpen, onMsg, onClose) {
-    Object.assign(this, { relay: true, room, to, id, onOpen, onMsg, onClose, rtt: .4, open: false, dead: false, out: 0, want: 1, held: new Map(), seen: 0, lastIn: performance.now() });
-    let b0 = performance.now(), c = 0; const tick = () => { const t = performance.now(); if (t - b0 > 4000) this.lastIn = t; b0 = t; this.send('ping', { t, c: ++c }); if (t - this.lastIn > 14000) this.close(true); };
+    Object.assign(this, { relay: true, room, to, id, onOpen, onMsg, onClose, rtt: .4, open: false, dead: false, out: 0, log: [], want: 1, held: new Map(), seen: 0, gap: 0, lastIn: performance.now() });
+    let b0 = performance.now(), c = 0; const tick = () => { const t = performance.now(); if (t - b0 > 4000) this.lastIn = t; b0 = t; this.send('ping', { t, c: ++c, o: this.out }); if (t - this.lastIn > 14000) this.close(true); };
     this.beat = setInterval(tick, 1200); tick();
   }
-  send(k, o) { if (this.dead) return; const w = Object.assign({ k }, o), idle = k === 'ping' || k === 'pong' || k === 'pose'; this.room.post(this.to, idle ? { id: this.id, w } : { id: this.id, w, n: ++this.out }, idle && k !== 'ping'); }
+  send(k, o) {
+    if (this.dead) return; const q = { id: this.id, w: Object.assign({ k }, o) }; if (/^(ping|pong|pose|miss)$/.test(k)) return this.room.post(this.to, q, k === 'pong' || k === 'pose');
+    q.n = ++this.out; this.log.push(q); if (this.log.length > 40) this.log.shift(); this.room.post(this.to, q);
+  }
   take(m, sock) {
     const w = m.w; if (this.dead || !w || typeof w !== 'object' || typeof w.k !== 'string') return; this.lastIn = performance.now(); if (!this.open) { this.open = true; this.onOpen(); }
-    if (w.k === 'ping') { if (!(w.c > this.seen)) return; this.seen = w.c; this.room.vote(sock); return this.send('pong', { t: w.t }); }
+    if (w.k === 'ping') { if (!(w.c > this.seen)) return; this.seen = w.c; this.room.vote(sock); if (w.o >= this.want) this.lack(); return this.send('pong', { t: w.t }); }
+    if (w.k === 'miss') { for (const q of this.log) if (q.n >= w.a) this.room.post(this.to, q); return; }
     if (w.k === 'pong') { if (Number.isFinite(w.t)) this.rtt += (clamp((performance.now() - w.t) / 1000, 0, 1) - this.rtt) * .25; return; }
     if (!Number.isInteger(m.n)) { if (w.k === 'pose') this.onMsg(w.k, w); return; }
-    if (m.n < this.want || m.n > this.want + 200 || this.held.has(m.n)) return; this.held.set(m.n, w); this.flush();
-    if (this.held.size) setTimeout(() => { if (this.held.size && !this.held.has(this.want)) this.want = Math.min(...this.held.keys()); this.flush(); }, 800); // потерянное событие долго не ждём
+    if (m.n < this.want || m.n > this.want + 200 || this.held.has(m.n)) return; this.held.set(m.n, w); this.flush(); if (this.held.size) this.lack();
+  }
+  /* события want ещё нет: оно могло просто задержаться, поэтому сначала чуть ждём. Если за 6 секунд так и не пришло, идём дальше без него */
+  lack() {
+    const a = this.want; if (this.gap === a) return; this.gap = a; let i = 0;
+    const go = () => {
+      if (this.dead) return; if (this.want === a && i++ < 10) { this.send('miss', { a }); setTimeout(go, 600); return; }
+      this.gap = 0; if (!this.held.size) return; if (this.want === a) { this.want = Math.min(...this.held.keys()); this.flush(); } if (this.held.size) this.lack();
+    };
+    setTimeout(go, 250);
   }
   flush() { for (let w; !this.dead && (w = this.held.get(this.want));) { this.held.delete(this.want++); this.onMsg(w.k, w); } }
   stop() { this.dead = true; clearInterval(this.beat); }
@@ -1700,7 +1734,7 @@ function onEvent(e, d) {
   }
   if (!live) return;
   if (e === 'ready') { hud(); trail = []; learn = false; $('stat').classList.remove('show'); statT = 0; if (d.server < 0 && duo()) { $('hint').innerHTML = 'Подача игрока 2: <b>W</b> подбросить, ещё раз <b>W</b> ударить'; $('hint').classList.add('show'); } else if (d.server > 0) { $('hint').innerHTML = ++serves > 4 ? (duo() ? 'Подача игрока 1' : 'Ваша подача') : (duo() ? 'Подача игрока 1. ' : 'Ваша подача. ') + (touch ? '<b>Коснитесь экрана</b>, чтобы подбросить мяч, и махните вверх, когда он опускается' : '<b>Щёлкните</b>, чтобы подбросить мяч, и взмахните мышью, когда он опускается'); $('hint').classList.add('show'); } else if (!duo() && rec.rally < 6 && ++gets < 7) { learn = true; $('hint').innerHTML = 'Подаёт соперник. ' + (touch ? '<b>Ведите ракетку пальцем</b> к светлому кольцу и махните вверх, когда мяч подлетит' : 'Ведите ракетку к светлому кольцу и <b>взмахните мышью вверх</b>, когда мяч подлетит'); $('hint').classList.add('show'); } else $('hint').classList.remove('show'); }
-  if (e === 'retoss') msg('Мяч не задет', 'Подбросьте ещё раз', 1.2);
+  if (e === 'retoss' && (game.srv > 0 || duo())) msg('Мяч не задет', 'Подбросьте ещё раз', 1.2);
   if (e === 'let') msg('Переподача', 'Мяч задел сетку', 1.4);
   if (e === 'point' && !game.train) { since++; due = !d.gameWon && !game.net && Reel.worth(tape.cur, since); }
   if (e === 'point') {
@@ -1766,7 +1800,8 @@ function pause(v, fromNet) {
 const turned = k => k && { pts: k.pts.slice().reverse(), games: k.games.slice().reverse(), history: k.history.map(h => h.slice().reverse()) };
 function netStart() {
   const keep = inv && inv.keep, first = keep ? keep.first : Math.random() < .5 ? 1 : -1, need = keep ? keep.need : opt.need;
-  link.send('start', { need, first: -first, keep: turned(keep) }); netGame({ first, need, keep });
+  const l = link; l.send('start', { v: NETV, need, first: -first, keep: turned(keep) }); netGame({ first, need, keep });
+  setTimeout(() => { if (link === l && !l.hi && mode === 'play') msg('У друга старая версия игры', 'Попросите его обновить страницу', 5); }, 5000);
 }
 function netGame(o) {
   const old = inv && inv.keep; if (inv) inv.keep = null; $('endGo').hidden = false; launch(Object.assign({ net: link }, o)); if (old && o.keep && old.stats) game.stats = old.stats;
@@ -1779,16 +1814,17 @@ function scoreOf() {
 }
 const pair = (a, m) => Array.isArray(a) && a.length === 2 && a.every(v => Number.isInteger(v) && v >= 0 && v <= m), keepOk = k => k && pair(k.pts, 99) && pair(k.games, 2) && Array.isArray(k.history) && k.history.length < 6 && k.history.every(h => pair(h, 99)) ? { pts: k.pts, games: k.games, history: k.history } : null;
 function away() { if (document.hidden) { pause(true); document.title = '● Друг в игре — Кручёный'; } }
-const nums = (a, n, lim = 500) => Array.isArray(a) && a.length === n && a.every(v => typeof v === 'number' && Math.abs(v) < lim);
 function onNet(k, m) {
   const g = mode === 'play' && game.net ? game : null;
-  if (k === 'start') { if (!link.host && (m.need === 2 || m.need === 3) && Math.abs(m.first) === 1) netGame({ first: m.first, need: m.need, keep: keepOk(m.keep) }); return; }
+  if (k === 'start') {
+    if (link.host || !(m.need === 2 || m.need === 3) || Math.abs(m.first) !== 1) return; if (m.v !== NETV) { link.leave(); link = null; demo(); return netPanel(OLDV); }
+    link.send('hi', { v: NETV }); netGame({ first: m.first, need: m.need, keep: keepOk(m.keep) }); return;
+  }
+  if (k === 'hi') { link.hi = true; return; }
   if (!g) return;
   if (k === 'pose') { if (nums(m.p, 3, 9) && nums(m.n, 3, 2) && nums(m.u, 3, 2)) { const q = g.bots[1], f = a => [-a[0], a[1], -a[2]]; q.gP = f(m.p); q.gN = f(m.n); q.gU = f(m.u); if (RACKETS[m.r]) q.hue = RACKETS[m.r].hue; if (g.phase === 'ready' && Number.isFinite(m.x)) q.toX = clamp(-m.x, -.6, .6); } }
-  else if (k === 'toss') { if (Number.isFinite(m.x)) g.netToss(m.x); }
-  else if (k === 'hit') { if (!nums(m.b, 9)) return; const b = g.ball, o = [b.x, b.y, b.z], ph = g.phase; g.netHit(m.b, !!m.serve, '', clamp(link.rtt / 2, 0, .25)); if (ph !== 'dead') { vis = [o[0] - b.x, o[1] - b.y, o[2] - b.z]; if (V.len(vis) > 1.2) vis = [0, 0, 0]; } }
-  else if (k === 'let') g.replay('Сетка — переподача', true);
-  else if (k === 'point') { if (Math.abs(m.w) === 1) g.award(-m.w, String(m.why || '').slice(0, 60), true); }
+  else if (k === 'toss' || k === 'let' || k === 'point' || k === 'ask') g.fromNet(k, m);
+  else if (k === 'hit') { const b = g.ball, o = [b.x, b.y, b.z], ph = g.phase; g.fromNet(k, m, clamp(link.rtt / 2, 0, .25)); if (ph !== 'dead') { vis = [o[0] - b.x, o[1] - b.y, o[2] - b.z]; if (V.len(vis) > 1.2) vis = [0, 0, 0]; } }
   else if (k === 'next') { if (g.next === 'game' && (g.phase === 'over' || g.phase === 'dead')) next(); }
   else if (k === 'again') { if (link.host && g.next === 'match') netStart(); }
   else if (k === 'pause') pause(!!m.v, true);
@@ -1817,6 +1853,7 @@ function newLink(host, ice) {
   const w = wires(host); return w.set(new Link(...w.cb, ice));
 }
 function newRelay(host, to, id) { dropLink(); const w = wires(host); return w.set(new Relay(room, to, id, ...w.cb)); }
+const OLDV = { t: 'Разные версии игры', p: 'Обновите страницу у себя и попросите друга сделать то же самое.' };
 const MOVED = { t: 'Матч открыт в другой вкладке', p: 'Он продолжается там, а эту вкладку можно закрыть.' };
 function lostLink(was, gone) {
   const I = inv; if (gone === 'moved') { demo(); return netPanel(MOVED); }
@@ -1851,7 +1888,7 @@ function showQr(url) {
   g.fillStyle = '#fff'; g.fillRect(0, 0, 328, 328); g.fillStyle = '#000'; m.forEach((r, y) => r.forEach((v, x) => { if (v) g.fillRect((x + 4) * 8, (y + 4) * 8, 8, 8); }));
 }
 let inv = null, chan = null; // inv — текущее приглашение: { sec, host, keep }
-const NETV = 3, DIRECT = 8000, okId = v => typeof v === 'string' && /^\w{4,20}$/.test(v), rid = () => 'g' + Math.random().toString(36).slice(2, 12), ME = (() => { const o = read('kruch-me'), v = okId(o.id) ? o.id : rid(); write('kruch-me', { id: v }); return v; })(); // по этому номеру хозяин узнаёт вернувшегося друга
+const NETV = 4, DIRECT = 8000, okId = v => typeof v === 'string' && /^\w{4,20}$/.test(v), rid = () => 'g' + Math.random().toString(36).slice(2, 12), ME = (() => { const o = read('kruch-me'), v = okId(o.id) ? o.id : rid(); write('kruch-me', { id: v }); return v; })(); // по этому номеру хозяин узнаёт вернувшегося друга
 const hold = q => { inv = q; try { q && q.host ? sessionStorage.setItem('kruch-inv', JSON.stringify({ sec: q.sec, t: Date.now() })) : sessionStorage.removeItem('kruch-inv'); } catch (e) { } if (q && q.host) write('kruch-own', { sec: q.sec }); };
 const setHash = h => { if (location.hash !== h) try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) { } };
 const canCrypt = () => !!(window.crypto && crypto.subtle), noMail = 'Нет связи с сервером знакомств. Проверьте интернет.';
@@ -1891,7 +1928,7 @@ async function linkJoin(sec, note) {
   const stop = o => { end = true; clearInterval(R.tick); dropLink(); leaveRoom(); netPanel(Object.assign({ long: () => linkJoin(sec), longT: 'Попробовать ещё раз' }, o)); };
   const R = room = new Room(K.base, 'g/' + id, async (m, sock) => {
     if (room !== R || end) return; if (m.w) { if (l && l.relay && m.id === id) l.take(m, sock); return; } if (link && link.open) return;
-    if (m.old) return stop({ t: 'Разные версии игры', p: 'Обновите страницу у себя и попросите друга сделать то же самое.' }); if (m.full) { full = full || performance.now(); if (performance.now() - full > 14000) stop({ t: 'Место занято', p: 'По этой ссылке уже играют двое. Попросите друга прислать вам новую.' }); else say('Место пока занято, проверяю ещё раз…'); return; }
+    if (m.old) return stop(OLDV); if (m.full) { full = full || performance.now(); if (performance.now() - full > 14000) stop({ t: 'Место занято', p: 'По этой ссылке уже играют двое. Попросите друга прислать вам новую.' }); else say('Место пока занято, проверяю ещё раз…'); return; }
     if (m.r) { if (l && l.relay) return; relay = true; got = got || performance.now(); say('Напрямую сеть не пускает, соединяюсь через сервер…'); l = newRelay(false, 'h', id); return; }
     if (typeof m.o !== 'string' || got || relay) return; got = performance.now(); say('Друг найден, соединяюсь…'); const q = l = newLink(false);
     try { const a = await q.answer(m.o); if (room !== R || l !== q) return; ans = a; R.post('h', { id, me: ME, v: NETV, a }); } catch (e) { if (l === q) relay = true; }
@@ -2254,7 +2291,7 @@ function frame(dt) {
   clock += dt; dim += (dimT - dim) * Math.min(1, dt * 6); cheer *= Math.exp(-dt * .9); confStep(dt); const b = game.ball;
   if (mode === 'play') { handPose(game.pl, hands[0], b, dt); if (game.pl2) handPose(game.pl2, hands[1], flip(copyBall(b)), dt); for (const m of marks) m[2] -= dt; }
   for (let k = 0; k < R3.split; k++) drawView(k, dt); if (mode === 'play' && !game.train) tapePose();
-  if (link && link.open && mode === 'play') $('lag').textContent = 'задержка ' + Math.round(link.rtt * 1000) + ' мс' + (link.relay ? ', через сервер' : '');
+  if (link && link.open && mode === 'play') { const s = performance.now() - link.lastIn, q = s > 3000 && !paused; $('lag').textContent = q ? 'друг не отвечает ' + Math.round(s / 1000) + ' с' : 'задержка ' + Math.round(link.rtt * 1000) + ' мс' + (link.relay ? ', через сервер' : ''); if (q && !(msgT > 0)) msg('Связь прервалась', 'Жду друга…', 1); }
   if (msgT > 0 && (msgT -= dt) <= 0) $('msg').className = ''; if (statT > 0 && (statT -= dt) <= 0) $('stat').classList.remove('show'); if (statT2 > 0 && (statT2 -= dt) <= 0) $('stat2').classList.remove('show');
 }
 let fAvg = 16, fN = 0, capS = 1, tried = false;
@@ -2272,10 +2309,10 @@ function turn(dt) {
   if (film && filmFrame(dt)) return;
   if (!paused && !$('end').classList.contains('show') && !(hold0 > 0)) sim(dt);
   else { mouse.px = mouse.x; mouse.py = mouse.y; if (!paused && hold0 > 0) { hold0 -= dt; const p = game.pl, q = rayAt(mouse.x, mouse.y, p.z); game.playerInput(clamp(q[0], -1.7, 1.7), clamp(q[1], .5, 2), 0, 0); } }
-  frame(dt);
+  frame(Math.min(dt, .05));
 }
 function loop(t) {
-  requestAnimationFrame(loop); const raw = (t - T0) / 1000; T0 = t; if (raw <= 0 || lost) return; turn(Math.min(raw, .05)); autoScale(raw);
+  requestAnimationFrame(loop); const raw = (t - T0) / 1000; T0 = t; if (raw <= 0 || lost) return; turn(Math.min(raw, link && mode === 'play' ? .25 : .05)); autoScale(raw);
 }
 
 /* ---------- Ввод и меню ---------- */
