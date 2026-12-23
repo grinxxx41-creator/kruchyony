@@ -1601,7 +1601,7 @@ class Room {
         let i = 1, l = 0, sh = 0, b; do { if (i >= buf.length) return; b = buf[i++]; l |= (b & 127) << sh; sh += 7; } while (b & 128 && sh < 28);
         if (buf.length < i + l) return; const type = buf[0] >> 4, p = buf.slice(i, i + l); buf = buf.slice(i + l);
         if (type === 2) { if (p[1]) return w.close(); w.send(Room.pkt(0x82, [0, 1, ...Room.str(this.sub), 0])); }
-        else if (type === 9) { this.socks.set(w, 1); this.gap[u] = 0; }
+        else if (type === 9) { this.socks.set(w, 1); this.gap[u] = 0; if (!this.dead && this.onReady) this.onReady(); }
         else if (type === 3) { let m; try { m = JSON.parse(new TextDecoder().decode(new Uint8Array(p.slice(2 + (p[0] << 8 | p[1]))))); } catch (x) { continue; } if (!this.dead && m && typeof m === 'object') this.take(m, w); }
       }
     };
@@ -1809,8 +1809,11 @@ function wires(host) {
     was => { if (!mine()) return; link = null; lostLink(was, l.gone); }] };
 }
 function dropLink() { if (link) { link.close(false); link = null; } }
+/* Первое прямое соединение после запуска браузера создаётся до двух секунд, и страница в это время стоит. Поэтому создаём пустое заранее, пока этого никто не видит */
+let warmed = false;
+function warm() { if (warmed || !window.RTCPeerConnection) return; warmed = true; try { new RTCPeerConnection().close(); } catch (e) { } }
 function newLink(host, ice) {
-  dropLink(); if (!window.RTCPeerConnection) { netPanel({ t: 'Не получится', p: 'Этот браузер не поддерживает прямое соединение. Откройте игру в свежем Chrome, Edge или Firefox.' }); return null; }
+  dropLink(); warmed = true; if (!window.RTCPeerConnection) { netPanel({ t: 'Не получится', p: 'Этот браузер не поддерживает прямое соединение. Откройте игру в свежем Chrome, Edge или Firefox.' }); return null; }
   const w = wires(host); return w.set(new Link(...w.cb, ice));
 }
 function newRelay(host, to, id) { dropLink(); const w = wires(host); return w.set(new Relay(room, to, id, ...w.cb)); }
@@ -1875,7 +1878,7 @@ async function linkHost(sec, note) {
     if (c.busy || typeof m.a !== 'string') return; c.busy = true; try { await c.l.accept(m.a); } catch (e) { c.busy = false; }
   }, K.aes);
   R.tick = setInterval(() => {
-    const t = performance.now(); if (live()) return; if (cur && cur.l && cur.l.open) cur = null; // матч закончился обрывом: ждём друга заново
+    const t = performance.now(); if (live()) return; if (document.hidden || t - t0 > 4000) warm(); if (cur && cur.l && cur.l.open) cur = null; // матч закончился обрывом: ждём друга заново
     if (cur && !cur.relay && t - cur.at > DIRECT + 2000 && t - cur.seen < 3000) return toRelay();
     if (cur && (t - cur.seen > 9000 || t - cur.at > 30000)) { dropLink(); cur = null; bad = true; }
     if (!cur) say(!R.ready ? t - t0 > 9000 ? noMail : 'Подключаюсь…' : bad ? 'Друг заходил, но связь не установилась. Ссылка работает, жду его снова…' : 'Ссылка работает, жду друга…');
@@ -1893,12 +1896,13 @@ async function linkJoin(sec, note) {
     if (typeof m.o !== 'string' || got || relay) return; got = performance.now(); say('Друг найден, соединяюсь…'); const q = l = newLink(false);
     try { const a = await q.answer(m.o); if (room !== R || l !== q) return; ans = a; R.post('h', { id, me: ME, v: NETV, a }); } catch (e) { if (l === q) relay = true; }
   }, K.aes);
-  R.tick = setInterval(() => {
-    if (link && link.open) return; const t = performance.now(), base = { id, me: ME, v: NETV }; if (got && !relay && t - got > DIRECT) relay = true;
-    R.post('h', relay ? { ...base, r: 1 } : ans ? { ...base, a: ans } : base);
+  const knock = () => {
+    if (end || link && link.open) return; const t = performance.now(), base = { id, me: ME, v: NETV }; if (got && !relay && t - got > DIRECT) relay = true;
+    const sent = R.post('h', relay ? { ...base, r: 1 } : ans ? { ...base, a: ans } : base); if (R.ready) sent.then(() => setTimeout(warm, 0));
     if (got && t - got > 32000) return stop({ t: 'Не удалось соединиться', p: 'Друг нашёлся, но связь не установилась. Проверьте интернет у обоих и попробуйте ещё раз.' });
     if (!got && !full && t - t0 > 8000) say(R.ready ? 'Друг сейчас не в игре. Попросите его вернуться на вкладку с игрой: матч начнётся сам.' : noMail);
-  }, 700);
+  };
+  R.onReady = knock; R.tick = setInterval(knock, 700);
 }
 /* Свою же ссылку открыли в другой вкладке */
 function linkOwn(sec) { netPanel({ t: 'Это ваша ссылка', p: 'Отправьте её другу: когда он её откроет, матч начнётся. Можно и самому сыграть с собой в двух вкладках.', wait: true, go: () => linkHost(sec), goT: 'Ждать друга здесь', long: () => linkJoin(sec), longT: 'Войти вторым игроком' }); setHash('#m=' + sec); }
@@ -2327,8 +2331,8 @@ function bind() {
   $('cv').addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; pause(true); });
   $('cv').addEventListener('webglcontextrestored', () => { const { split, scale } = R3; R3 = new Renderer($('cv')); R3.split = split; R3.scale = scale; scn = new Scene(R3); lost = false; if (mode === 'play') hud(); else ledTitle(); });
   $('go').onclick = () => { Snd.init(); if (opt.play === 3) linkHost(); else start(); }; $('join').onclick = () => { Snd.init(); roomJoin(); }; $('askGo').onclick = roomGo; $('ask').oninput = () => { const v = normCode($('ask').value); $('ask').value = v; if (v.length === 4) roomGo(); }; $('ask').onkeydown = e => { if (e.key === 'Enter') roomGo(); }; $('codeGo').onclick = netGo; $('netX').onclick = $('endOut').onclick = $('out').onclick = () => demo();
-  $('copy').onclick = async () => { const t = $('codeOut'); if (!t.value) return; t.select(); let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { ok = document.execCommand('copy'); } $('netS').textContent = ok ? 'Скопировано. Вставьте в сообщение другу.' : 'Выделено, нажмите Ctrl+C.'; };
-  $('share').onclick = () => navigator.share({ title: 'Кручёный', text: 'Сыграем в настольный теннис?', url: $('codeOut').value }).catch(() => { });
+  $('copy').onclick = async () => { const t = $('codeOut'); if (!t.value) return; t.select(); let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { ok = document.execCommand('copy'); } $('netS').textContent = ok ? 'Скопировано. Вставьте в сообщение другу.' : 'Выделено, нажмите Ctrl+C.'; if (room) setTimeout(warm, 200); };
+  $('share').onclick = () => navigator.share({ title: 'Кручёный', text: 'Сыграем в настольный теннис?', url: $('codeOut').value }).catch(() => { }).then(warm);
   $('res').onclick = () => pause(false); $('again').onclick = start; $('pz').onclick = () => pause(true);
   addEventListener('pagehide', () => { leaveRoom(); if (link) link.close(false); });
 }
